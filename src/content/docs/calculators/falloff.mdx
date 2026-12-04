@@ -1,0 +1,19 @@
+---
+title: Damage falloff
+description: How much gun damage each hero keeps at a given distance.
+sidebar:
+  order: 4
+wide: true
+tableOfContents: false
+---
+
+import FalloffCalculator from '~/components/calculators/FalloffCalculator';
+import { heroesLite } from '~/lib/data';
+
+Bullets deal full damage up to the **falloff start** distance, then lose damage linearly until the **falloff end**, where they stay at the minimum.
+
+$$
+m(d) = \begin{cases} 1 & d \le d_{start} \ 1 + (m_{end}-1)\dfrac{d-d_{start}}{d_{end}-d_{start}} & d_{start} < d < d_{end} \ m_{end} & d \ge d_{end} \end{cases}
+$$
+
+<FalloffCalculator client:load heroes={heroesLite} />

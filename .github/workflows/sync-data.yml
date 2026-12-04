@@ -1,0 +1,38 @@
+# Pulls the latest game data every day and opens a pull request when anything changed.
+# Review the PR (the diff + data/changelog/*.json show exactly which values moved), merge,
+# and the host redeploys the site automatically.
+name: Sync game data
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # every day 06:00 UTC
+  workflow_dispatch: # "Run workflow" button for manual syncs (e.g. right after a patch)
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      # Never propose data that breaks the formulas or the build.
+      - run: npm test
+      - run: npm run build
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data-sync
+          add-paths: data/
+          commit-message: 'data: sync game data'
+          title: 'Game data update'
+          body: |
+            Automatic sync from the Deadlock API.
+            Changed values are listed in `data/changelog/` and on the site's changelog page after merge.
+          delete-branch: true

@@ -1,0 +1,80 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DataTable, { type Column } from '~/components/DataTable.astro';
+import DataBadge from '~/components/DataBadge.astro';
+import { heroes } from '~/lib/data';
+import { heroAtBoons, growth, sustainedDps } from '~/lib/formulas';
+
+const rows = heroes.map((h) => {
+  const max = heroAtBoons(h, h.maxBoons);
+  return {
+    name: h.name,
+    slug: h.slug,
+    image: h.image,
+    bulletDamage: h.weapon.bulletDamage,
+    pellets: h.weapon.pellets,
+    fireRate: h.weapon.fireRate,
+    dps: h.weapon.bulletDamage * h.weapon.pellets * h.weapon.fireRate,
+    sustained: sustainedDps(h.weapon, h.weapon.reloadTime),
+    clipSize: h.weapon.clipSize,
+    dpm: h.weapon.bulletDamage * h.weapon.pellets * h.weapon.clipSize,
+    reload: h.weapon.reloadTime,
+    falloffStart: h.weapon.falloffStart,
+    falloffEnd: h.weapon.falloffEnd,
+    maxHealth: h.stats.maxHealth,
+    regen: h.stats.healthRegen,
+    moveSpeed: h.stats.moveSpeed,
+    sprint: h.stats.sprintSpeed,
+    stamina: h.stats.stamina,
+    dmgPerBoon: h.perBoon.bulletDamage,
+    hpPerBoon: h.perBoon.health,
+    spiritPerBoon: h.perBoon.spiritPower,
+    maxHp: max.health,
+    maxBullet: max.bulletDamage,
+    maxDps: max.dps,
+    maxDpm: max.damagePerMagazine,
+    dpsGrowth: growth(h.weapon.bulletDamage * h.weapon.pellets * h.weapon.fireRate, max.dps),
+    maxSpirit: max.spiritPower,
+  };
+});
+
+const columns: Column[] = [
+  { key: 'name', label: 'Hero', image: 'image', href: (r) => `/heroes/${r.slug}/` },
+  { key: 'bulletDamage', label: 'Bullet dmg', group: 'weapon', heat: true },
+  { key: 'pellets', label: 'Pellets', group: 'weapon', format: 'int' },
+  { key: 'fireRate', label: 'Fire rate', group: 'weapon', title: 'Shots per second' },
+  { key: 'dps', label: 'DPS', group: 'weapon', heat: true, format: 'num1', title: 'bullet dmg × pellets × fire rate' },
+  { key: 'sustained', label: 'DPS w/ reload', group: 'weapon', heat: true, format: 'num1', hidden: true, title: 'magazine damage / (dump time + reload)' },
+  { key: 'clipSize', label: 'Ammo', group: 'weapon', format: 'int' },
+  { key: 'dpm', label: 'Dmg / mag', group: 'weapon', heat: true, format: 'int', title: 'bullet dmg × pellets × ammo' },
+  { key: 'reload', label: 'Reload', group: 'weapon', format: 'sec', heat: 'low', hidden: true },
+  { key: 'falloffStart', label: 'Falloff start', group: 'weapon', format: 'm' },
+  { key: 'falloffEnd', label: 'Falloff end', group: 'weapon', format: 'm' },
+  { key: 'maxHealth', label: 'HP', group: 'vitality', heat: true, format: 'int' },
+  { key: 'regen', label: 'Regen', group: 'vitality', hidden: true },
+  { key: 'moveSpeed', label: 'Move speed', group: 'vitality', format: 'num2' },
+  { key: 'sprint', label: 'Sprint', group: 'vitality', hidden: true },
+  { key: 'stamina', label: 'Stamina', group: 'vitality', format: 'int', hidden: true },
+  { key: 'dmgPerBoon', label: '+Dmg/boon', group: 'per boon', format: 'num3', heat: true },
+  { key: 'hpPerBoon', label: '+HP/boon', group: 'per boon', format: 'int', heat: true },
+  { key: 'spiritPerBoon', label: '+Spirit/boon', group: 'per boon', format: 'num2' },
+  { key: 'maxHp', label: 'Max HP', group: 'at max boons', heat: true, format: 'int', title: 'HP + HP/boon × max boons' },
+  { key: 'maxBullet', label: 'Max bullet', group: 'at max boons', format: 'num2', hidden: true },
+  { key: 'maxDps', label: 'Max DPS', group: 'at max boons', heat: true, format: 'num1' },
+  { key: 'maxDpm', label: 'Max dmg/mag', group: 'at max boons', heat: true, format: 'int', hidden: true },
+  { key: 'dpsGrowth', label: 'DPS growth', group: 'at max boons', heat: true, format: 'pct', title: '(max DPS − base DPS) / base DPS' },
+  { key: 'maxSpirit', label: 'Spirit (boons)', group: 'at max boons', format: 'num1', hidden: true },
+];
+---
+
+<StarlightPage frontmatter={{ title: 'Hero stats', description: 'Base stats and boon scaling of every Deadlock hero.', tableOfContents: false, wide: true } as never}>
+  <DataBadge />
+  <p>
+    Click a header to sort, click a group (<b>Weapon</b>, <b>Vitality</b>…) to show or hide it, or use its ▾ menu to pick single columns (reload, sprint, max bullet damage…). Sort, filter and columns are saved in the URL so you can share the
+    exact view. Cell shading shows where each hero sits between the lowest and highest value; turn on <b>Color</b> to tint the sorted column green above the average and red below it. <b>Expand</b> collapses the side panels so the table uses the full width.
+  </p>
+  <DataTable id="heroes" columns={columns} rows={rows} sort="dps:desc" />
+  <p class="dm-muted" style="font-size:0.85rem">
+    Compare heroes over boons on a chart in the <a href="/calculators/compare/">comparison calculator</a>.
+  </p>
+</StarlightPage>

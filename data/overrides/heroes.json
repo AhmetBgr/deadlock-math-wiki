@@ -1,0 +1,3 @@
+{
+  "$comment": "Fix an API value here. Key = hero slug, then 'path.to.field': value. Example: \"kelvin\": { \"weapon.bulletDamage\": 18.6, \"stats.maxHealth\": 830 }. Keys starting with $ are ignored."
+}

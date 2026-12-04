@@ -1,0 +1,77 @@
+---
+title: Shop investment bonuses
+description: Bonus weapon damage, health and spirit power you get from total souls spent in each shop category.
+sidebar:
+  order: 1
+---
+
+import Chart from '~/components/Chart';
+import DataTable from '~/components/DataTable.astro';
+import DataBadge from '~/components/DataBadge.astro';
+import { shopBonuses } from '~/lib/data';
+import { tierIncrease, shopBonusAt, range } from '~/lib/formulas';
+
+export const t = shopBonuses;
+export const rows = t.weapon.map((r, i) => ({
+  souls: r.souls,
+  weapon: r.bonus,
+  weaponInc: i ? tierIncrease(t.weapon[i - 1].bonus, r.bonus) : null,
+  vitality: t.vitality[i]?.bonus ?? null,
+  vitalityInc: i && t.vitality[i] ? tierIncrease(t.vitality[i - 1].bonus, t.vitality[i].bonus) : null,
+  spirit: t.spirit[i]?.bonus ?? null,
+  spiritInc: i && t.spirit[i] ? tierIncrease(t.spirit[i - 1].bonus, t.spirit[i].bonus) : null,
+}));
+export const cols = [
+  { key: 'souls', label: 'Souls spent', format: 'int' },
+  { key: 'weapon', label: 'Weapon dmg %', group: 'weapon', format: 'int' },
+  { key: 'weaponInc', label: 'vs. prev', group: 'weapon', format: 'pct', heat: true },
+  { key: 'vitality', label: 'Bonus HP %', group: 'vitality', format: 'int' },
+  { key: 'vitalityInc', label: 'vs. prev', group: 'vitality', format: 'pct', heat: true },
+  { key: 'spirit', label: 'Spirit power', group: 'spirit', format: 'int' },
+  { key: 'spiritInc', label: 'vs. prev', group: 'spirit', format: 'pct', heat: true },
+];
+export const xs = range(0, 30000, 200);
+export const jumps = ['weapon', 'vitality', 'spirit'].map((slot) => {
+  const list = t[slot];
+  const best = list
+    .slice(1)
+    .map((r, i) => ({ souls: r.souls, inc: tierIncrease(list[i].bonus, r.bonus) }))
+    .sort((a, b) => b.inc - a.inc)
+    .slice(0, 2)
+    .sort((a, b) => a.souls - b.souls);
+  return { slot, best };
+});
+export const label = { weapon: 'Weapon', vitality: 'Vitality', spirit: 'Spirit' };
+
+<DataBadge />
+
+Spending souls in a shop category gives a free bonus that grows in steps. Values come straight from the game data.
+
+<DataTable id="shop" columns={cols} rows={rows} search={false} />
+
+<Chart
+  client:visible
+  title="Bonus by souls spent"
+  x={xs}
+  series={[
+    { label: 'Weapon damage %', values: xs.map((s) => shopBonusAt(t.weapon, s)), color: 0 },
+    { label: 'Vitality (bonus HP %)', values: xs.map((s) => shopBonusAt(t.vitality, s)), color: 3 },
+    { label: 'Spirit power', values: xs.map((s) => shopBonusAt(t.spirit, s)), color: 4 },
+  ]}
+  xLabel="Souls spent in category"
+  yLabel="Bonus"
+  xFormat="int"
+  csvName="shop-bonuses"
+/>
+
+**Reading the table:** "vs. prev" is how much the bonus grows from the previous step. Big jumps mark good soul totals to aim for.
+
+Biggest jumps in the current data:
+
+<ul>
+  {jumps.map((j) => (
+    <li>
+      <b>{label[j.slot]}</b>: {j.best.map((b) => `${b.souls.toLocaleString('en-US')} souls (+${Math.round(b.inc * 100)}%)`).join(' and ')}
+    </li>
+  ))}
+</ul>

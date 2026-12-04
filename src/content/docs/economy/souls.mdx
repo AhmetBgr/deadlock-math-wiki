@@ -1,0 +1,113 @@
+---
+title: Souls & objectives
+description: Neutral camp souls by minute, objective health and soul rewards, and kill-share fractions.
+sidebar:
+  order: 4
+---
+
+import Chart from '~/components/Chart';
+import DataTable from '~/components/DataTable.astro';
+import DataBadge from '~/components/DataBadge.astro';
+import { npcs, economy } from '~/lib/data';
+import { range } from '~/lib/formulas';
+import { fmt } from '~/lib/format';
+
+export const camps = npcs.camps;
+export const minutes = range(0, 45);
+export const growth = camps[0]?.soulGrowthPerMinute ?? 0;
+export const campRows = camps.map((c) => ({
+  ...c,
+  at10: c.souls * (1 + c.soulGrowthPerMinute * 10),
+  at20: c.souls * (1 + c.soulGrowthPerMinute * 20),
+  at30: c.souls * (1 + c.soulGrowthPerMinute * 30),
+  soulsPerHp: c.health ? c.souls / c.health : null,
+}));
+export const objRows = npcs.objectives.map((o) => ({
+  ...o,
+  note: [
+    o.empoweredHealth?.length ? `empowered: ${o.empoweredHealth.map((h) => fmt(h, 'int')).join(' / ')} HP` : '',
+    o.finalHealth ? `final phase ${fmt(o.finalHealth, 'int')} HP` : '',
+    o.healthGrowthPerMinute ? `+${fmt(o.healthGrowthPerMinute, 'int')} HP/min after minute ${o.healthGrowthStartMinute}` : '',
+  ]
+    .filter(Boolean)
+    .join(' · '),
+}));
+export const players = [1, 2, 3, 4, 5, 6];
+
+<DataBadge />
+
+## Neutral camps
+
+Camp souls grow by a fixed share of their base value every minute, currently $g$ = **{fmt(growth, 'pct1')}**:
+
+$$
+\text{souls}(t) = \text{base}\cdot(1 + g\cdot t)
+$$
+
+<DataTable
+  id="camps"
+  search={false}
+  columns={[
+    { key: 'name', label: 'Camp' },
+    { key: 'health', label: 'HP', format: 'int' },
+    { key: 'souls', label: 'Souls (0 min)', format: 'int' },
+    { key: 'at10', label: '10 min', format: 'int' },
+    { key: 'at20', label: '20 min', format: 'int' },
+    { key: 'at30', label: '30 min', format: 'int' },
+    { key: 'soulsPerHp', label: 'Souls per HP', format: 'num3', heat: true, title: 'How much each point of damage is worth' },
+    { key: 'damageGrowthPerMinute', label: 'Damage growth/min', format: 'pct1' },
+  ]}
+  rows={campRows}
+/>
+
+<Chart
+  client:visible
+  title="Camp souls by minute"
+  x={minutes}
+  series={camps.map((c) => ({ label: c.name, values: minutes.map((m) => c.souls * (1 + c.soulGrowthPerMinute * m)) }))}
+  xLabel="Minute"
+  yLabel="Souls"
+  xFormat="int"
+  yFormat="int"
+  csvName="camp-souls"
+/>
+
+## Objectives
+
+<DataTable
+  id="objectives"
+  search={false}
+  columns={[
+    { key: 'name', label: 'Objective' },
+    { key: 'health', label: 'HP', format: 'int' },
+    { key: 'souls', label: 'Souls for the team', format: 'int' },
+    { key: 'damageFromHeroes', label: 'Extra dmg from heroes', format: 'pct' },
+    { key: 'resistToTroopers', label: 'Resist vs troopers', format: 'pct1' },
+    { key: 'note', label: 'Notes' },
+  ]}
+  rows={objRows}
+/>
+
+## Sharing souls
+
+When several allies are nearby, kill rewards are shared. These are the share fractions from the game data, by number of players nearby:
+
+<table>
+  <thead>
+    <tr>
+      <th>Players nearby</th>
+      {players.map((p) => <th>{p}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Trooper kill</td>
+      {players.map((p, i) => <td>{economy.trooperKillShare[i] !== undefined ? fmt(economy.trooperKillShare[i], 'pct1') : '—'}</td>)}
+    </tr>
+    <tr>
+      <td>Hero kill</td>
+      {players.map((p, i) => <td>{economy.heroKillShare[i] !== undefined ? fmt(economy.heroKillShare[i], 'pct1') : '—'}</td>)}
+    </tr>
+  </tbody>
+</table>
+

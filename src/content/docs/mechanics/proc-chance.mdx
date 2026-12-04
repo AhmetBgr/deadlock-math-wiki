@@ -1,0 +1,48 @@
+---
+title: Proc chance & internal cooldown
+description: How much fire rate you need to trigger chance-on-hit items every time they come off cooldown.
+sidebar:
+  order: 2
+wide: true
+tableOfContents: false
+---
+
+import ProcCalculator from '~/components/calculators/ProcCalculator';
+import DataTable from '~/components/DataTable.astro';
+import { heroesLite, items } from '~/lib/data';
+import { procBpsRequired } from '~/lib/formulas';
+
+export const procItems = items.filter((i) => i.proc && i.proc.chance > 0 && i.proc.chance < 1 && i.proc.cooldown > 0);
+export const presets = procItems.map((i) => ({ name: i.name, chance: i.proc.chance, cooldown: i.proc.cooldown }));
+export const chanceItems = items
+  .filter((i) => i.proc && i.proc.chance > 0 && i.proc.chance < 1)
+  .map((i) => ({ name: i.name, image: i.image, chance: i.proc.chance, cooldown: i.proc.cooldown || null, need: i.proc.cooldown ? procBpsRequired(i.proc.chance, i.proc.cooldown) : null }));
+
+Some items have a **chance** to trigger on each bullet and an **internal cooldown** (ICD). Past a certain fire rate, more bullets stop giving more procs: the cooldown becomes the limit.
+
+On average a proc happens every $1/\text{chance}$ bullets. To proc as soon as the cooldown ends you need:
+
+$$
+\text{bullets/s needed} = \frac{1/\text{chance}}{\text{ICD}\cdot(1-\text{CDR})}
+$$
+
+Pellets count as separate bullets, so shotgun heroes reach the cap much sooner.
+
+## Chance-based items
+
+<DataTable
+  id="procs"
+  search={false}
+  columns={[
+    { key: 'name', label: 'Item', image: 'image' },
+    { key: 'chance', label: 'Chance', format: 'pct' },
+    { key: 'cooldown', label: 'Internal cooldown', format: 'sec' },
+    { key: 'need', label: 'Bullets/s to proc on cooldown', format: 'num1', title: 'Empty = no internal cooldown, every bullet can proc' },
+  ]}
+  rows={chanceItems}
+  sort="chance:asc"
+/>
+
+## Calculator
+
+<ProcCalculator client:load heroes={heroesLite} presets={presets} />

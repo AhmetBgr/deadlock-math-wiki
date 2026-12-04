@@ -1,0 +1,15 @@
+---
+title: Compare heroes
+description: Compare DPS, bullet damage, magazine damage, health or spirit of up to 8 heroes across all boons.
+sidebar:
+  order: 3
+wide: true
+tableOfContents: false
+---
+
+import CompareCalculator from '~/components/calculators/CompareCalculator';
+import { heroesLite } from '~/lib/data';
+
+Add heroes, pick a stat, and move the boon slider to read exact values. Hover the chart for numbers at any boon count.
+
+<CompareCalculator client:load heroes={heroesLite} />

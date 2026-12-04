@@ -1,0 +1,141 @@
+---
+/**
+ * Derived numbers for hero-specific mechanics, computed from the current ability values.
+ * If a patch renames or removes a value, that row disappears instead of showing stale numbers.
+ */
+import Chart from '~/components/Chart';
+import { heroBySlug } from '~/lib/data';
+import { range } from '~/lib/formulas';
+import { fmt } from '~/lib/format';
+
+const val = (hero: string, key: string): number | undefined => {
+  for (const a of heroBySlug.get(hero)?.abilities ?? []) {
+    const v = a.values.find((x) => x.key === key);
+    if (v) return v.value;
+  }
+  return undefined;
+};
+const ability = (hero: string, key: string) => heroBySlug.get(hero)?.abilities.find((a) => a.values.some((v) => v.key === key))?.name;
+const pctVal = (n: number | undefined) => (n === undefined ? undefined : n / 100);
+
+/* Shiv */
+const shiv = {
+  maxRage: val('shiv', 'BonusAbilityResource'),
+  drain: val('shiv', 'RageDrainRate'),
+  drainDelay: val('shiv', 'RageDrainDelayDuration'),
+  perWeapon: val('shiv', 'RagePerWeaponDamage'),
+  perSpirit: val('shiv', 'RagePerSpiritDamage'),
+  perLight: val('shiv', 'RagePerLightMelee'),
+  perHeavy: val('shiv', 'RagePerHeavyMelee'),
+  buff: pctVal(val('shiv', 'BuffDamage')),
+  execute: pctVal(val('shiv', 'EnemyHealthPercent')),
+  executeBuffer: val('shiv', 'EnemyHealthPercentBuffer'),
+};
+const shivFill = (per?: number) => (shiv.maxRage && per ? shiv.maxRage / per : undefined);
+const shivRows = [
+  ['Weapon damage', shiv.perWeapon, shivFill(shiv.perWeapon), 'damage'],
+  ['Spirit damage', shiv.perSpirit, shivFill(shiv.perSpirit), 'damage'],
+  ['Light melee', shiv.perLight, shivFill(shiv.perLight), 'hits'],
+  ['Heavy melee', shiv.perHeavy, shivFill(shiv.perHeavy), 'hits'],
+].filter((r) => r[1] !== undefined) as [string, number, number, string][];
+
+/* Wraith */
+const w = {
+  perCard: val('wraith', 'ResourcePerCard'),
+  npc: val('wraith', 'NonPlayerCardResourceScale'),
+  bullet: val('wraith', 'CardResourcePerBulletHit'),
+  crit: val('wraith', 'CardResourcePerBulletCrit'),
+  light: val('wraith', 'CardResourcePerLightMelee'),
+  heavy: val('wraith', 'CardResourcePerHeavyMelee'),
+};
+const wraithRows = [
+  ['Bullet hit', w.bullet],
+  ['Headshot', w.crit],
+  ['Light melee', w.light],
+  ['Heavy melee', w.heavy],
+].filter((r) => r[1] !== undefined) as [string, number][];
+const perCard = w.perCard ?? 0;
+const npcScale = w.npc ?? 1;
+
+/* Haze */
+const haze = heroBySlug.get('haze');
+const fix = { perStack: val('haze', 'DamageBonusFixedPerStack'), max: val('haze', 'MaxStacks'), headshot: val('haze', 'HeadshotStacks') };
+const perStack = fix.perStack ?? 0;
+const stacks = range(0, fix.max ?? 40);
+const hazeBase = haze?.weapon.bulletDamage ?? 0;
+---
+
+{
+  shiv.maxRage !== undefined && (
+    <section>
+      <h2 id="shiv">Shiv: Rage ({ability('shiv', 'RageDrainRate')})</h2>
+      <p>
+        Max rage <b>{fmt(shiv.maxRage)}</b>. Rage drains at <b>{fmt(shiv.drain)}/s</b> after <b>{fmt(shiv.drainDelay, 'sec')}</b> without dealing damage.
+        {shiv.buff !== undefined && <> At full rage Shiv deals <b>+{fmt(shiv.buff, 'pct')}</b> damage.</>}
+        {shiv.execute !== undefined && <> The ultimate can execute targets under <b>{fmt(shiv.execute, 'pct')}</b> HP (+{fmt(shiv.executeBuffer)}% buffer).</>}
+      </p>
+      <table>
+        <thead><tr><th>Source</th><th>Rage per unit</th><th>To fill rage from 0</th></tr></thead>
+        <tbody>
+          {shivRows.map(([name, per, fill, unit]) => (
+            <tr><td>{name}</td><td>{fmt(per, 'num3')}</td><td><b>{fmt(fill, unit === 'hits' ? 'num1' : 'int')}</b> {unit}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )
+}
+
+{
+  w.perCard !== undefined && (
+    <section>
+      <h2 id="wraith">Wraith: {ability('wraith', 'ResourcePerCard')}</h2>
+      <p>
+        A card needs <b>{fmt(w.perCard)}</b> resource. Hits on non-heroes give <b>{fmt(w.npc, 'pct')}</b> of the normal amount.
+      </p>
+      <table>
+        <thead><tr><th>Action</th><th>Resource (heroes)</th><th>Resource (NPCs)</th><th>Hits per card (heroes)</th><th>Hits per card (NPCs)</th></tr></thead>
+        <tbody>
+          {wraithRows.map(([name, r]) => (
+            <tr>
+              <td>{name}</td>
+              <td>{fmt(r)}</td>
+              <td>{fmt(r * npcScale)}</td>
+              <td><b>{fmt(perCard / r, 'num1')}</b></td>
+              <td>{fmt(perCard / (r * npcScale), 'num1')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )
+}
+
+{
+  fix.perStack !== undefined && haze && (
+    <section>
+      <h2 id="haze">Haze: {ability('haze', 'DamageBonusFixedPerStack')}</h2>
+      <p>
+        Each stack adds a flat <b>+{fmt(fix.perStack)}</b> damage per bullet, up to <b>{fmt(fix.max, 'int')}</b> stacks (+{fmt((fix.max ?? 0) * fix.perStack)} damage).
+        {fix.headshot !== undefined && <> Headshots add {fmt(fix.headshot, 'int')} stacks.</>} With Haze's base bullet damage of <b>{fmt(hazeBase)}</b>, one stack is worth{' '}
+        <b>{fmt(fix.perStack / hazeBase, 'pct1')}</b> of a base bullet and max stacks are worth <b>{fmt(((fix.max ?? 0) * fix.perStack) / hazeBase, 'pct')}</b>.
+      </p>
+      <p>
+        Fixation is flat damage, so weapon-damage items don't multiply it. The more stacks you build, the less weapon damage is worth compared with fire rate.
+      </p>
+      <Chart
+        client:visible
+        title="Haze damage per bullet by Fixation stacks"
+        x={stacks}
+        series={[
+          { label: 'Base bullet + Fixation', values: stacks.map((s) => hazeBase + s * perStack) },
+          { label: '+100% weapon damage + Fixation', values: stacks.map((s) => hazeBase * 2 + s * perStack), dashed: true },
+        ]}
+        xLabel="Fixation stacks"
+        yLabel="Damage per bullet"
+        xFormat="int"
+        csvName="haze-fixation"
+      />
+    </section>
+  )
+}

@@ -1,0 +1,46 @@
+---
+title: Max HP reduction
+description: How max HP reduction (beetles, siphon effects) scales with target health and how much it amplifies damage.
+sidebar:
+  order: 3
+---
+
+import MaxHpReduction from '~/components/calculators/MaxHpReduction';
+import DataTable from '~/components/DataTable.astro';
+import { heroes } from '~/lib/data';
+import { maxHpReductionFraction, heroAtBoons, range } from '~/lib/formulas';
+
+export const base = heroes.map((h) => h.stats.maxHealth);
+export const maxed = heroes.map((h) => heroAtBoons(h, h.maxBoons).health);
+export const avg = (l) => l.reduce((a, b) => a + b, 0) / l.length;
+export const targets = [
+  { key: 'b0', label: `Lowest base (${Math.min(...base)})`, hp: Math.min(...base) },
+  { key: 'b1', label: `Average base (${Math.round(avg(base))})`, hp: avg(base) },
+  { key: 'b2', label: `Highest base (${Math.max(...base)})`, hp: Math.max(...base) },
+  { key: 'm1', label: `Average max boons (${Math.round(avg(maxed))})`, hp: avg(maxed) },
+  { key: 'm2', label: `Highest max boons (${Math.round(Math.max(...maxed))})`, hp: Math.max(...maxed) },
+];
+export const rows = range(50, 500, 50).map((r) => ({ reduction: r, ...Object.fromEntries(targets.map((t) => [t.key, maxHpReductionFraction(r, t.hp)])) }));
+export const cols = [{ key: 'reduction', label: 'Reduction', format: 'int' }, ...targets.map((t) => ({ key: t.key, label: t.label, format: 'pct', heat: true }))];
+
+A flat max HP reduction is worth more against low-HP targets. Expressed as a share of the target's max HP:
+
+$$
+r = \frac{\text{reduction}}{\text{max HP}}
+$$
+
+Removing a fraction $r$ of max HP makes every point of damage count for more. It amplifies damage by:
+
+$$
+\text{amp} = \frac{1}{1-r} - 1
+$$
+
+For example, a 100 HP reduction on a 1000 HP hero removes 10% of their max HP. Every later hit is then worth 11.1% more.
+
+<MaxHpReduction client:load />
+
+## Reduction as % of max HP
+
+Targets are the current heroes' health without boons and at max boons.
+
+<DataTable id="maxhp" columns={cols} rows={rows} search={false} />

@@ -1,0 +1,55 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DataBadge from '~/components/DataBadge.astro';
+import { changelog } from '~/lib/data';
+import { fmt } from '~/lib/format';
+
+const show = (v: unknown) => (typeof v === 'number' ? fmt(v, 'num3') : v === null || v === undefined ? '—' : String(v));
+const pct = (a: unknown, b: unknown) => (typeof a === 'number' && typeof b === 'number' && a !== 0 ? b / a - 1 : null);
+---
+
+<StarlightPage frontmatter={{ title: 'Data changelog', description: 'Every game value that changed between data syncs.', wide: true } as never}>
+  <DataBadge />
+  <p>
+    Each automatic sync compares the new game data with the previous one and lists every changed value here. Entries are stored in <code>data/changelog/</code>.
+  </p>
+  {changelog.length === 0 && <p class="dm-muted">No changes recorded yet. The first sync sets the baseline.</p>}
+  {
+    changelog.map((entry) => (
+      <>
+        <h2 id={entry.date}>
+          {entry.date} {entry.clientVersion && <span class="dm-badge">client {entry.clientVersion}</span>}
+        </h2>
+        <div class="dm-scroll not-content">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Field</th>
+                <th>Before</th>
+                <th>After</th>
+                <th>Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              {entry.changes.map((c) => {
+                const p = pct(c.from, c.to);
+                return (
+                  <tr>
+                    <td>{c.kind === 'hero' ? <a href={`/heroes/${c.slug}/`}>{c.name}</a> : c.name}</td>
+                    <td>{c.kind}</td>
+                    <td style="text-align:left">{c.change ?? c.field}</td>
+                    <td>{show(c.from)}</td>
+                    <td>{show(c.to)}</td>
+                    <td class={p === null ? '' : p > 0 ? 'dm-pos' : 'dm-neg'}>{p === null ? '' : `${p > 0 ? '+' : ''}${fmt(p, 'pct1')}`}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))
+  }
+</StarlightPage>

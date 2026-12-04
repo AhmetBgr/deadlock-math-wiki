@@ -1,0 +1,9 @@
+---
+/** Shows which game data version the page was built from. */
+import { meta } from '~/lib/data';
+const date = meta.syncedAt.slice(0, 10);
+---
+
+<p class="dm-muted not-content" style="font-size:0.8rem;margin:0">
+  Game data: client build <b>{meta.clientVersion ?? '?'}</b> · synced {date} · <a href="/changelog/">what changed</a>
+</p>

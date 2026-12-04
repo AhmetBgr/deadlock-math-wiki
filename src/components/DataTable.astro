@@ -1,0 +1,182 @@
+---
+/**
+ * Fast data table: rendered to plain HTML at build time.
+ * A tiny script (table-enhance.ts) adds sorting, search, column toggles and URL state.
+ *
+ * Column options:
+ *   format  number format (see src/lib/format.ts)
+ *   title   tooltip shown on the header (use it for the formula)
+ *   group   header group: 'weapon' | 'vitality' | 'spirit' | any label
+ *   heat    true = shade cells by value (bigger = more), 'low' = smaller is better
+ *   hidden  start hidden (user can show it)
+ *   href    function(row) → link for the cell
+ *   image   row key holding an image URL shown before the text
+ */
+import { fmt, type Format } from '~/lib/format';
+
+export interface Column {
+  key: string;
+  label: string;
+  format?: Format;
+  title?: string;
+  group?: string;
+  heat?: boolean | 'low';
+  hidden?: boolean;
+  href?: (row: Record<string, unknown>) => string;
+  image?: string;
+}
+
+interface Props {
+  id: string;
+  columns: Column[];
+  rows: Record<string, unknown>[];
+  caption?: string;
+  /** Initial sort, e.g. "dps:desc" */
+  sort?: string;
+  search?: boolean;
+}
+
+const { id, columns, rows, caption, sort, search = true } = Astro.props;
+
+const ranges = new Map<string, [number, number]>();
+for (const c of columns) {
+  if (!c.heat) continue;
+  const vals = rows.map((r) => r[c.key]).filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+  if (vals.length) ranges.set(c.key, [Math.min(...vals), Math.max(...vals)]);
+}
+const heatOf = (c: Column, v: unknown) => {
+  const r = ranges.get(c.key);
+  if (!r || typeof v !== 'number') return undefined;
+  const t = r[1] === r[0] ? 1 : (v - r[0]) / (r[1] - r[0]);
+  return (c.heat === 'low' ? 1 - t : t).toFixed(3);
+};
+
+const hasGroups = columns.some((c) => c.group);
+const groups: { name: string; span: number }[] = [];
+for (const c of columns) {
+  const name = c.group ?? '';
+  const last = groups[groups.length - 1];
+  if (last && last.name === name) last.span++;
+  else groups.push({ name, span: 1 });
+}
+// Toggle groups for the toolbar: one per column group, plus "Other" for ungrouped columns (first column is always shown).
+const toggleGroups: { name: string; label: string; cols: Column[] }[] = [];
+for (const c of columns.slice(1)) {
+  const name = c.group ?? '';
+  let g = toggleGroups.find((x) => x.name === name);
+  if (!g) toggleGroups.push((g = { name, label: name || 'Other', cols: [] }));
+  g.cols.push(c);
+}
+const title = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const sortVal = (v: unknown) => (typeof v === 'number' ? String(v) : String(v ?? ''));
+---
+
+<div class="dm-table-wrap not-content" data-dm-table={id} data-default-sort={sort ?? ''}>
+  <div class="dm-table-tools">
+    {search && <input type="search" placeholder="Filter rows…" aria-label="Filter rows" data-dm-search />}
+    {
+      hasGroups ? (
+        <div class="dm-group-toggles" role="group" aria-label="Column groups">
+          {toggleGroups.map((g) => (
+            <div class="dm-group-toggle" data-group={g.name}>
+              <button type="button" data-dm-group-btn={g.name} aria-pressed="true" title={`Show or hide all ${g.label} columns`}>
+                {title(g.label)} <span class="dm-group-count" data-dm-group-count={g.name} />
+              </button>
+              <details class="dm-cols">
+                <summary aria-label={`Choose ${g.label} columns`}>▾</summary>
+                <div class="dm-cols-menu">
+                  {g.cols.map((c) => (
+                    <label>
+                      <input type="checkbox" value={c.key} checked={!c.hidden} data-dm-col data-group={g.name} />
+                      {c.label}
+                    </label>
+                  ))}
+                </div>
+              </details>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <details class="dm-cols">
+          <summary class="dm-btn">Columns ▾</summary>
+          <div class="dm-cols-menu">
+            {columns.slice(1).map((c) => (
+              <label>
+                <input type="checkbox" value={c.key} checked={!c.hidden} data-dm-col data-group="" />
+                {c.label}
+              </label>
+            ))}
+          </div>
+        </details>
+      )
+    }
+    <button type="button" class="dm-btn dm-toggle" data-dm-color aria-pressed="false" title="Color the sorted column: green above the average, red below">
+      <span class="dm-swatch" aria-hidden="true"></span>Color
+    </button>
+    <button type="button" class="dm-btn" data-dm-full aria-pressed="false" title="Collapse the side panels so the table uses the full page width">⇔ Expand</button>
+    <button type="button" class="dm-btn" data-dm-csv title="Download the visible table as CSV">CSV ↓</button>
+    <button type="button" class="dm-btn" data-dm-reset title="Reset sort, filter and columns">Reset</button>
+    <span class="dm-count" data-dm-count>{rows.length} rows</span>
+  </div>
+  <div class="dm-scroll">
+    <table>
+      {caption && <caption class="sr-only">{caption}</caption>}
+      <thead>
+        {
+          hasGroups && (
+            <tr class="dm-groups">
+              {groups.map((g) => (
+                <th colspan={g.span} data-span={g.span} data-group={g.name} data-group-head>
+                  {g.name}
+                </th>
+              ))}
+            </tr>
+          )
+        }
+        <tr>
+          {
+            columns.map((c, i) => (
+              <th
+                data-key={c.key}
+                data-col={i}
+                data-group={c.group ?? ''}
+                data-better={c.heat === 'low' ? 'low' : undefined}
+                hidden={c.hidden}
+                aria-sort="none"
+                scope="col"
+              >
+                {c.title ? <abbr title={c.title}>{c.label}</abbr> : c.label}
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr>
+              {columns.map((c, i) => {
+                const v = row[c.key];
+                const h = c.heat ? heatOf(c, v) : undefined;
+                const text = fmt(v, c.format ?? (typeof v === 'number' ? 'num2' : 'text'));
+                const img = c.image ? (row[c.image] as string | null) : null;
+                return (
+                  <td data-v={sortVal(v)} data-col={i} hidden={c.hidden} class={h ? 'dm-heat' : undefined} style={h ? `--h:${h}` : undefined}>
+                    {img && <img src={img} alt="" loading="lazy" decoding="async" width="24" height="24" />}
+                    {c.href ? <a href={c.href(row)}>{text}</a> : text}
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  import { enhanceTables } from './table-enhance';
+  enhanceTables();
+  document.addEventListener('astro:page-load', enhanceTables);
+</script>

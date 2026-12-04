@@ -1,0 +1,27 @@
+---
+title: Boon-scaling items
+description: Every item whose effect grows with your boon count, with values at any boon level.
+sidebar:
+  order: 3
+wide: true
+tableOfContents: false
+---
+
+import BoonItemCalc from '~/components/calculators/BoonItemCalc';
+import DataBadge from '~/components/DataBadge.astro';
+import { items, heroes } from '~/lib/data';
+
+export const maxBoons = Math.max(...heroes.map((h) => h.maxBoons));
+export const entries = items.flatMap((i) => i.boonScaling.map((b) => ({ id: `${i.slug}.${b.key}`, item: i.name, label: b.label, base: b.base, perBoon: b.perBoon, postfix: b.postfix })));
+
+<DataBadge />
+
+Some items grow stronger with every boon:
+
+$$
+\text{value} = \text{base} + \text{per boon}\cdot\text{boons}
+$$
+
+Move the slider to see every item at a given boon count. Tick items to compare them on the chart.
+
+<BoonItemCalc client:load entries={entries} maxBoons={maxBoons} />

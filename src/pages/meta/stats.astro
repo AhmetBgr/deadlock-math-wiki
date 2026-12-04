@@ -1,0 +1,43 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DataTable, { type Column } from '~/components/DataTable.astro';
+import { heroStats, heroBySlug, meta } from '~/lib/data';
+import { fmt } from '~/lib/format';
+
+const rows = heroStats.heroes
+  .map((s) => {
+    const h = heroBySlug.get(s.slug);
+    return {
+      ...s,
+      name: h?.name ?? s.slug,
+      image: h?.image ?? null,
+      kda: s.deaths ? (s.kills + s.assists) / s.deaths : s.kills + s.assists,
+    };
+  })
+  .filter((r) => heroBySlug.has(r.slug));
+
+const columns: Column[] = [
+  { key: 'name', label: 'Hero', image: 'image', href: (r) => `/heroes/${r.slug}/` },
+  { key: 'winRate', label: 'Win rate', format: 'pct1', heat: true },
+  { key: 'pickRate', label: 'Pick rate', format: 'pct1', heat: true, title: 'Share of matches with this hero' },
+  { key: 'matches', label: 'Matches', format: 'int' },
+  { key: 'kills', label: 'Kills', format: 'num1', group: 'per match' },
+  { key: 'deaths', label: 'Deaths', format: 'num1', group: 'per match', heat: 'low' },
+  { key: 'assists', label: 'Assists', format: 'num1', group: 'per match' },
+  { key: 'kda', label: 'KDA', format: 'num2', group: 'per match', heat: true, title: '(kills + assists) / deaths' },
+  { key: 'damage', label: 'Hero damage', format: 'int', group: 'per match', heat: true },
+  { key: 'damageTaken', label: 'Damage taken', format: 'int', group: 'per match', hidden: true },
+  { key: 'netWorth', label: 'Souls', format: 'int', group: 'per match', heat: true, title: 'Net worth at the end of the match' },
+  { key: 'lastHits', label: 'Last hits', format: 'num1', group: 'per match' },
+  { key: 'bossDamage', label: 'Objective dmg', format: 'int', group: 'per match', hidden: true },
+  { key: 'accuracy', label: 'Accuracy', format: 'pct1', heat: true },
+];
+---
+
+<StarlightPage frontmatter={{ title: 'Hero performance', description: `Win rate, pick rate and per-match averages for every hero over the last ${heroStats.days} days.`, tableOfContents: false, wide: true } as never}>
+  <p>
+    Public match results from the last <b>{heroStats.days} days</b> (about {fmt(heroStats.totalMatches, 'int')} matches, all ranks), updated with every data
+    sync ({meta.syncedAt.slice(0, 10)}). Per-match values are averages.
+  </p>
+  <DataTable id="stats" columns={columns} rows={rows} sort="winRate:desc" />
+</StarlightPage>

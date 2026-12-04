@@ -1,0 +1,15 @@
+---
+/**
+ * Starlight <head> + the theme CSS generated from src/theme/theme.config.ts.
+ * Pages with `wide: true` in their frontmatter get the wide content width.
+ */
+import Default from '@astrojs/starlight/components/Head.astro';
+import { themeCss } from '~/theme/generate';
+
+const data = Astro.locals.starlightRoute.entry?.data as { wide?: boolean } | undefined;
+const wide = data?.wide === true;
+---
+
+<Default />
+<style is:inline set:html={themeCss}></style>
+{wide && <style is:inline set:html=":root{--sl-content-width:var(--dm-wide-width)}"></style>}

@@ -1,0 +1,76 @@
+---
+/**
+ * Live preview of every theme token. Edit src/theme/theme.config.ts with `npm run dev`
+ * running and this page updates instantly. Toggle dark/light with the header switch.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DataTable from '~/components/DataTable.astro';
+import Chart from '~/components/Chart';
+import { theme } from '~/theme/theme.config';
+
+const colorKeys = Object.keys(theme.colors.dark);
+const kebab = (s: string) => s.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
+const xs = Array.from({ length: 21 }, (_, i) => i);
+---
+
+<StarlightPage frontmatter={{ title: 'Theme preview', description: 'All theme tokens in one place.', pagefind: false, wide: true } as never}>
+  <p>
+    Every color, font and size on the site comes from <code>src/theme/theme.config.ts</code>. Change a value there while <code>npm run dev</code> is running and this
+    page (and every other page) updates. Use the theme switch in the header to check both modes.
+  </p>
+
+  <h2 id="colors">Colors</h2>
+  <div class="not-content" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:0.5rem">
+    {
+      colorKeys.map((k) => (
+        <div class="dm-stat" style="display:flex;gap:0.5rem;align-items:center">
+          <span style={`width:2rem;height:2rem;border-radius:4px;border:1px solid var(--dm-border);background:var(--dm-${kebab(k)})`} />
+          <span>
+            <b style="font-size:0.85rem">{k}</b>
+            <br />
+            <code style="font-size:0.7rem">--dm-{kebab(k)}</code>
+          </span>
+        </div>
+      ))
+    }
+  </div>
+
+  <h2 id="chart">Chart palette</h2>
+  <Chart
+    client:load
+    title="All series colors"
+    x={xs}
+    series={theme.chart.dark.series.map((_, i) => ({ label: `Series ${i + 1}`, values: xs.map((x) => (i + 1) * 10 + x * (i + 1) * 0.8) }))}
+    xLabel="x"
+    yLabel="y"
+    xFormat="int"
+  />
+
+  <h2 id="table">Table</h2>
+  <DataTable
+    id="preview"
+    columns={[
+      { key: 'name', label: 'Name' },
+      { key: 'a', label: 'Weapon value', group: 'weapon', heat: true },
+      { key: 'b', label: 'Vitality value', group: 'vitality', heat: true },
+      { key: 'c', label: 'Spirit value', group: 'spirit', heat: 'low' },
+    ]}
+    rows={[
+      { name: 'Alpha', a: 10, b: 600, c: 0.2 },
+      { name: 'Bravo', a: 25, b: 750, c: 0.5 },
+      { name: 'Charlie', a: 18, b: 820, c: 0.9 },
+      { name: 'Delta', a: 31, b: 540, c: 0.35 },
+    ]}
+  />
+
+  <h2 id="formula">Formula</h2>
+  <p>Inline <code>KaTeX</code> renders at build time, so formulas need no JavaScript:</p>
+  <div set:html={'<p class="dm-muted">See any mechanics page, e.g. <a href="/mechanics/resist-stacking/">resist stacking</a>.</p>'} />
+
+  <h2 id="text">Text &amp; status</h2>
+  <p>
+    Normal text, <b>strong text</b>, <a href="#">link</a>, <span class="dm-muted">muted</span>, <span class="dm-pos">positive +12%</span>,
+    <span class="dm-neg">negative −8%</span>, <span class="dm-badge">badge</span>, <span class="dm-cat-weapon">weapon</span>,
+    <span class="dm-cat-vitality">vitality</span>, <span class="dm-cat-spirit">spirit</span>.
+  </p>
+</StarlightPage>

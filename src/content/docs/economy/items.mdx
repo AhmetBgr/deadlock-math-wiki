@@ -1,0 +1,41 @@
+---
+title: Shop items
+description: Every shop item with slot, tier, cost and stats — sortable and searchable.
+sidebar:
+  order: 2
+wide: true
+tableOfContents: false
+---
+
+import DataTable from '~/components/DataTable.astro';
+import DataBadge from '~/components/DataBadge.astro';
+import { items } from '~/lib/data';
+import { fmt } from '~/lib/format';
+
+export const rows = items.map((i) => ({
+  name: i.name,
+  image: i.image,
+  slot: i.slot,
+  tier: i.tier,
+  cost: i.cost,
+  active: i.active ? 'active' : 'passive',
+  stats: i.stats
+    .filter((s) => !/Cooldown|Duration|Range|Radius|Charge/i.test(s.key) || s.value > 0)
+    .slice(0, 6)
+    .map((s) => `${s.label} ${s.value > 0 ? '+' : ''}${fmt(s.value)}${s.postfix}`)
+    .join(' · '),
+}));
+export const cols = [
+  { key: 'name', label: 'Item', image: 'image' },
+  { key: 'slot', label: 'Slot' },
+  { key: 'tier', label: 'Tier', format: 'int' },
+  { key: 'cost', label: 'Cost', format: 'int' },
+  { key: 'active', label: 'Type' },
+  { key: 'stats', label: 'Main stats' },
+];
+
+<DataBadge />
+
+Type in the filter to search across names and stats, e.g. `spirit 3200` or `fire rate`.
+
+<DataTable id="items" columns={cols} rows={rows} sort="cost:asc" />

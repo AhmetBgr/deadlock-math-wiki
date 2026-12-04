@@ -1,0 +1,254 @@
+---
+/** One page per hero, generated from data/game/heroes.json (new heroes get a page automatically). */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DataBadge from '~/components/DataBadge.astro';
+import Chart from '~/components/Chart';
+import { heroes, heroStats, heroStatsBySlug, type Hero } from '~/lib/data';
+import { heroAtBoons, growth, sustainedDps, falloffMultiplier, weaponDps, range, abilityDamage } from '~/lib/formulas';
+import { fmt } from '~/lib/format';
+
+export function getStaticPaths() {
+  return heroes.map((hero) => ({ params: { slug: hero.slug }, props: { hero } }));
+}
+
+const { hero } = Astro.props as { hero: Hero };
+const w = hero.weapon;
+const base = heroAtBoons(hero, 0);
+const max = heroAtBoons(hero, hero.maxBoons);
+const boons = range(0, hero.maxBoons);
+const scale = boons.map((b) => heroAtBoons(hero, b));
+const distances = range(0, 70);
+const maxSpirit = max.spiritPower;
+const stats = heroStatsBySlug.get(hero.slug);
+const statRank = (k: 'winRate' | 'pickRate') =>
+  stats ? [...heroStats.heroes].sort((a, b) => b[k] - a[k]).findIndex((x) => x.slug === hero.slug) + 1 : 0;
+const headings = [
+  { depth: 2, slug: 'weapon', text: 'Weapon' },
+  { depth: 2, slug: 'vitality', text: 'Vitality' },
+  { depth: 2, slug: 'scaling', text: 'Boon scaling' },
+  { depth: 2, slug: 'falloff', text: 'Damage falloff' },
+  { depth: 2, slug: 'abilities', text: 'Abilities' },
+  ...hero.abilities.map((a) => ({ depth: 3, slug: `ability-${a.slot}`, text: a.name })),
+  ...(stats ? [{ depth: 2, slug: 'stats', text: 'Match stats' }] : []),
+];
+
+const avg = (k: keyof typeof base) => heroes.reduce((s, h) => s + (heroAtBoons(h, 0)[k] as number), 0) / heroes.length;
+const vsAvg = (v: number, a: number) => (a ? v / a - 1 : 0);
+
+const weaponRows: [string, string, string?][] = [
+  ['Bullet damage', fmt(w.bulletDamage), w.pellets > 1 ? `× ${w.pellets} pellets` : undefined],
+  ['Fire rate', `${fmt(w.fireRate)} shots/s`, w.burstCount > 1 ? `${w.burstCount}-round burst` : undefined],
+  ['DPS', fmt(weaponDps(w), 'num1'), 'bullet dmg × pellets × fire rate'],
+  ['DPS incl. reload', fmt(sustainedDps(w, w.reloadTime), 'num1')],
+  ['Ammo', fmt(w.clipSize, 'int')],
+  ['Damage per magazine', fmt(base.damagePerMagazine, 'int')],
+  ['Reload', fmt(w.reloadTime, 'sec')],
+  ['Falloff', `${fmt(w.falloffStart, 'm')} → ${fmt(w.falloffEnd, 'm')}`, `down to ${fmt(w.falloffEndScale, 'pct')} damage`],
+  ['Bullet speed', `${fmt(w.bulletSpeed, 'int')} m/s`],
+  ['Headshot multiplier', `×${fmt(w.critMultiplier)}`],
+];
+const statRows: [string, string, string?][] = [
+  ['Max health', fmt(hero.stats.maxHealth, 'int'), `${fmt(vsAvg(hero.stats.maxHealth, avg('health')), 'pct')} vs. average`],
+  ['Health regen', `${fmt(hero.stats.healthRegen)}/s`],
+  ['Move speed', `${fmt(hero.stats.moveSpeed)} m/s`],
+  ['Sprint speed', `+${fmt(hero.stats.sprintSpeed)} m/s`],
+  ['Stamina', fmt(hero.stats.stamina, 'int')],
+  ['Light / heavy melee', `${fmt(hero.stats.lightMelee, 'int')} / ${fmt(hero.stats.heavyMelee, 'int')}`],
+];
+const boonRows: [string, string, string][] = [
+  ['Bullet damage', `+${fmt(hero.perBoon.bulletDamage, 'num3')}`, `${fmt(w.bulletDamage)} → ${fmt(max.bulletDamage)}`],
+  ['Health', `+${fmt(hero.perBoon.health, 'int')}`, `${fmt(base.health, 'int')} → ${fmt(max.health, 'int')}`],
+  ['Spirit power', `+${fmt(hero.perBoon.spiritPower)}`, `0 → ${fmt(max.spiritPower, 'num1')}`],
+  ['Melee damage', `+${fmt(hero.perBoon.meleeDamage)}`, ''],
+  ['DPS', '', `${fmt(base.dps, 'num1')} → ${fmt(max.dps, 'num1')} (+${fmt(growth(base.dps, max.dps), 'pct')})`],
+];
+---
+
+<StarlightPage frontmatter={{ title: hero.name, description: `${hero.name}: weapon, stats, boon scaling and ability damage in Deadlock.` }} headings={headings}>
+  <div class="dm-hero-head" style={hero.color ? `--hero-color:${hero.color}` : undefined}>
+    {hero.image && <img src={hero.image} alt="" width="80" height="80" />}
+    <div>
+      <p class="dm-tags">
+        {hero.gunTag && <span class="dm-badge">{hero.gunTag}</span>}
+        {hero.tags.map((t) => <span class="dm-badge">{t}</span>)}
+      </p>
+      <DataBadge />
+      <p style="margin:0.4rem 0 0;font-size:0.9rem">
+        Open in: <a href={`/calculators/gun/?hero=${hero.slug}`}>gun calculator</a> · <a href={`/calculators/spirit/?hero=${hero.slug}`}>spirit calculator</a> ·{' '}
+        <a href={`/calculators/compare/?heroes=${hero.slug}`}>compare</a>
+      </p>
+    </div>
+  </div>
+
+  <h2 id="weapon" class="dm-cat-weapon">Weapon</h2>
+  <table>
+    <tbody>
+      {
+        weaponRows.map(([k, v, note]) => (
+          <tr>
+            <th scope="row">{k}</th>
+            <td><b>{v}</b></td>
+            <td class="dm-muted">{note}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="vitality" class="dm-cat-vitality">Vitality</h2>
+  <table>
+    <tbody>
+      {
+        statRows.map(([k, v, note]) => (
+          <tr>
+            <th scope="row">{k}</th>
+            <td><b>{v}</b></td>
+            <td class="dm-muted">{note}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="scaling">Boon scaling ({hero.maxBoons} boons)</h2>
+  <table>
+    <thead><tr><th>Stat</th><th>Per boon</th><th>Base → max</th></tr></thead>
+    <tbody>
+      {
+        boonRows.map(([k, per, range]) => (
+          <tr>
+            <th scope="row">{k}</th>
+            <td>{per}</td>
+            <td>{range}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <Chart
+    client:visible
+    title="DPS and damage per bullet by boons"
+    x={boons}
+    series={[
+      { label: 'Gun DPS', values: scale.map((s) => s.dps) },
+      { label: 'Damage per bullet', values: scale.map((s) => s.bulletDamage * w.pellets), color: 2 },
+    ]}
+    xLabel="Boons"
+    yLabel="Damage"
+    xFormat="int"
+    csvName={`${hero.slug}-dps`}
+  />
+  <Chart
+    client:visible
+    title="Health by boons"
+    x={boons}
+    series={[{ label: 'Max health', values: scale.map((s) => s.health), color: 3 }]}
+    xLabel="Boons"
+    yLabel="HP"
+    xFormat="int"
+    yFormat="int"
+    height={240}
+    csvName={`${hero.slug}-hp`}
+  />
+
+  <h2 id="falloff">Damage falloff</h2>
+  <Chart
+    client:visible
+    title="DPS by distance"
+    x={distances}
+    series={[{ label: 'DPS (0 boons)', values: distances.map((d) => falloffMultiplier(d, w.falloffStart, w.falloffEnd, w.falloffEndScale) * base.dps) }]}
+    xLabel="Distance (m)"
+    yLabel="DPS"
+    xFormat="int"
+    height={240}
+    csvName={`${hero.slug}-falloff`}
+  />
+
+  <h2 id="abilities">Abilities</h2>
+  <p class="dm-muted" style="font-size:0.85rem">
+    Damage = base + spirit scaling × spirit power. "At max boons" uses only the spirit from boons ({fmt(maxSpirit, 'num1')}); items add more.
+  </p>
+  {
+    hero.abilities.map((a) => (
+      <div class="dm-ability">
+        {a.image ? <img src={a.image} alt="" loading="lazy" width="48" height="48" /> : <span />}
+        <div>
+          <h3 id={`ability-${a.slot}`}>
+            {a.slot === 4 ? 'Ultimate' : `Ability ${a.slot}`}: {a.name}
+          </h3>
+          <p>
+            {a.cooldown ? `Cooldown ${fmt(a.cooldown, 'sec')}` : ''}
+            {a.duration ? ` · Duration ${fmt(a.duration, 'sec')}` : ''}
+          </p>
+          {a.description && <p>{a.description}</p>}
+          {a.scaled.filter((s) => s.base || s.spiritScaling).length > 0 && (
+            <table class="dm-mini-table" style="margin-top:0.5rem">
+              <thead>
+                <tr>
+                  <th>Value</th>
+                  <th>Base</th>
+                  <th>Spirit ×</th>
+                  <th>At 50 spirit</th>
+                  <th>At max boons</th>
+                </tr>
+              </thead>
+              <tbody>
+                {a.scaled
+                  .filter((s) => s.base || s.spiritScaling)
+                  .map((s) => (
+                    <tr>
+                      <td class={s.kind === 'heal' ? 'dm-cat-vitality' : 'dm-cat-spirit'}>
+                        {s.label}
+                        {s.kind === 'dps' ? ' (per s)' : ''}
+                      </td>
+                      <td>{fmt(s.base)}</td>
+                      <td>{fmt(s.spiritScaling, 'num3')}</td>
+                      <td>{fmt(abilityDamage(s.base, s.spiritScaling, 50), 'num1')}</td>
+                      <td>{fmt(abilityDamage(s.base, s.spiritScaling, maxSpirit), 'num1')}</td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          )}
+          {a.values.length > 0 && (
+            <details class="dm-steps">
+              <summary>All values ({a.values.length})</summary>
+              <table class="dm-mini-table" style="margin-top:0.4rem">
+                <tbody>
+                  {a.values.map((v) => (
+                    <tr>
+                      <td>{v.label}</td>
+                      <td>
+                        {fmt(v.value, Math.abs(v.value) < 1 ? 'num3' : 'num2')}
+                        {v.postfix}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </details>
+          )}
+        </div>
+      </div>
+    ))
+  }
+
+  {
+    stats && (
+      <>
+        <h2 id="stats">Match stats (last {heroStats.days} days)</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Win rate</th><td><b>{fmt(stats.winRate, 'pct1')}</b></td><td class="dm-muted">#{statRank('winRate')} of {heroStats.heroes.length}</td></tr>
+            <tr><th scope="row">Pick rate</th><td><b>{fmt(stats.pickRate, 'pct1')}</b></td><td class="dm-muted">#{statRank('pickRate')} of {heroStats.heroes.length}</td></tr>
+            <tr><th scope="row">K / D / A per match</th><td><b>{fmt(stats.kills, 'num1')} / {fmt(stats.deaths, 'num1')} / {fmt(stats.assists, 'num1')}</b></td><td class="dm-muted">{fmt(stats.matches, 'int')} matches</td></tr>
+            <tr><th scope="row">Hero damage per match</th><td><b>{fmt(stats.damage, 'int')}</b></td><td /></tr>
+            <tr><th scope="row">Souls per match</th><td><b>{fmt(stats.netWorth, 'int')}</b></td><td /></tr>
+            <tr><th scope="row">Accuracy</th><td><b>{fmt(stats.accuracy, 'pct1')}</b></td><td /></tr>
+          </tbody>
+        </table>
+        <p class="dm-muted" style="font-size:0.85rem">All heroes side by side: <a href="/meta/stats/">hero performance</a>.</p>
+      </>
+    )
+  }
+</StarlightPage>

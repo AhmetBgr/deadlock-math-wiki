@@ -1,0 +1,3 @@
+{
+  "$comment": "Fix an API value here. Key = item slug, then 'path.to.field': value. Example: \"extended-magazine\": { \"cost\": 800 }."
+}

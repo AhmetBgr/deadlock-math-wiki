@@ -1,0 +1,81 @@
+{
+  "camps": [
+    {
+      "name": "Small camp",
+      "health": 142,
+      "souls": 43,
+      "soulGrowthPerMinute": 0.015,
+      "damageGrowthPerMinute": 0.005,
+      "dps": 5.314
+    },
+    {
+      "name": "Medium camp",
+      "health": 354,
+      "souls": 85,
+      "soulGrowthPerMinute": 0.015,
+      "damageGrowthPerMinute": 0.005,
+      "dps": 13.476
+    },
+    {
+      "name": "Large camp",
+      "health": 1246,
+      "souls": 189,
+      "soulGrowthPerMinute": 0.015,
+      "damageGrowthPerMinute": 0.005,
+      "dps": 20.02
+    },
+    {
+      "name": "Sinner's Sacrifice",
+      "health": 500,
+      "souls": 155,
+      "soulGrowthPerMinute": 0.015,
+      "damageGrowthPerMinute": 0.005,
+      "dps": 0
+    }
+  ],
+  "objectives": [
+    {
+      "name": "Guardian",
+      "health": 5500,
+      "souls": 1375,
+      "damageFromHeroes": 0.25,
+      "resistToTroopers": 0.425
+    },
+    {
+      "name": "Walker",
+      "health": 6000,
+      "souls": 3675,
+      "damageFromHeroes": null,
+      "resistToTroopers": null,
+      "empoweredHealth": [
+        9000,
+        12000
+      ]
+    },
+    {
+      "name": "Base Guardian",
+      "health": 4000,
+      "souls": 1000,
+      "damageFromHeroes": 0.25,
+      "resistToTroopers": 0.425
+    },
+    {
+      "name": "Shrine",
+      "health": 5000,
+      "souls": 2000,
+      "damageFromHeroes": null,
+      "resistToTroopers": null,
+      "finalHealth": 8775
+    },
+    {
+      "name": "Patron",
+      "health": 12000,
+      "souls": 0,
+      "damageFromHeroes": null,
+      "resistToTroopers": null,
+      "healthGrowthPerMinute": 250,
+      "healthGrowthStartMinute": 20
+    }
+  ],
+  "objectiveSoulSplitNearby": 0.4
+}

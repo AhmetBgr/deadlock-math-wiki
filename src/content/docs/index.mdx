@@ -1,0 +1,48 @@
+---
+title: Deadlock Math
+description: Formulas, stats, calculators and hidden mechanics for Deadlock — fast, sortable, and always on the latest game data.
+template: splash
+hero:
+  tagline: Every number behind Deadlock — hero stats, damage formulas, calculators and hidden mechanics. Data updates automatically from the game files.
+  actions:
+    - text: Hero stats table
+      link: /heroes/
+      icon: right-arrow
+    - text: Gun calculator
+      link: /calculators/gun/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import DataBadge from '~/components/DataBadge.astro';
+
+<DataBadge />
+
+## Start here
+
+<CardGrid>
+  <LinkCard title="Hero stats" href="/heroes/" description="Every hero's weapon, health and boon scaling in one sortable table." />
+  <LinkCard title="Compare heroes" href="/calculators/compare/" description="Any stat over 0–35 boons on one chart." />
+  <LinkCard title="Gun calculator" href="/calculators/gun/" description="DPS with items, resist and shred — and what to buy next." />
+  <LinkCard title="Spirit calculator" href="/calculators/spirit/" description="Ability damage from spirit power, amp and shred." />
+  <LinkCard title="Resist stacking" href="/mechanics/resist-stacking/" description="Why 3 × 15% shred is not 45%." />
+  <LinkCard title="Hero performance" href="/meta/stats/" description="Win rate, pick rate and per-match averages from the last 30 days." />
+  <LinkCard title="Souls & objectives" href="/economy/souls/" description="Neutral camp souls by minute, objective HP and rewards." />
+</CardGrid>
+
+## How the site works
+
+<CardGrid>
+  <Card title="Always current" icon="rocket">
+    Hero, weapon, ability and item values are pulled from the game files every day. Changes are listed in the [data changelog](/changelog/).
+  </Card>
+  <Card title="Shareable" icon="seti:json">
+    Every calculator and table keeps its settings in the URL. Copy the link to share the exact result.
+  </Card>
+  <Card title="Checked formulas" icon="approve-check">
+    One formula library feeds every table, chart and calculator, and every formula is covered by tests.
+  </Card>
+  <Card title="Downloadable" icon="document">
+    Every table and chart has a CSV button.
+  </Card>
+</CardGrid>

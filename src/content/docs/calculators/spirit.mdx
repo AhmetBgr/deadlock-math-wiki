@@ -1,0 +1,27 @@
+---
+title: Spirit damage calculator
+description: Ability damage from spirit power, spirit resist, shred and spirit amp, with DoT duration.
+sidebar:
+  order: 2
+wide: true
+tableOfContents: false
+---
+
+import SpiritCalculator from '~/components/calculators/SpiritCalculator';
+import { heroesLite } from '~/lib/data';
+
+Abilities are filled in from the game data when you pick a hero. Edit any base value or scaling, add custom rows, and untick what you don't want in the combo.
+
+<SpiritCalculator client:load heroes={heroesLite} />
+
+## Formulas
+
+$$
+\text{raw} = \text{base} + \text{scaling}\cdot\text{spirit power}
+$$
+
+$$
+\text{final} = \text{raw}\cdot(1+\text{amp})\cdot\bigl(1-(\text{resist}-\text{shred})\bigr)
+$$
+
+**Damage per spirit** is the scaling times the same multiplier: how much one more point of spirit power adds to the combo. Use it to compare spirit items with damage-amp or shred items.

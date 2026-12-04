@@ -1,0 +1,27 @@
+---
+title: Gun damage calculator
+description: Bullet damage, DPS, magazine and mag dump time with weapon damage, fire rate, ammo, enemy resist and shred.
+sidebar:
+  order: 1
+wide: true
+tableOfContents: false
+---
+
+import GunCalculator from '~/components/calculators/GunCalculator';
+import { heroesLite } from '~/lib/data';
+
+Pick a hero and boon count, add your items and the target's resist. The **What adds the most DPS** table answers the classic question: shred, weapon damage or fire rate?
+
+<GunCalculator client:load heroes={heroesLite} />
+
+## Formulas
+
+$$
+\text{DPS} = (\text{base} + \text{perBoon}\cdot\text{boons}) \cdot (1 + \text{weapon dmg}) \cdot \text{pellets} \cdot \text{fire rate}\cdot(1+\text{fire rate bonus})
+$$
+
+$$
+\text{Final DPS} = \text{DPS} \cdot \bigl(1 - (\text{resist} - \text{shred})\bigr), \qquad \text{shred} = 1 - \prod_i (1 - s_i)
+$$
+
+See [resist stacking](/mechanics/resist-stacking/) for why shred sources multiply.
