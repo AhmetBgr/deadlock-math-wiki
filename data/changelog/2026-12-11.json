@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "clientVersion": 6911,
+  "changes": [
+    {
+      "kind": "hero",
+      "name": "Drifter",
+      "slug": "drifter",
+      "field": "abilities[drifter_shadow_mark].scaled[DotHealthPercent].label",
+      "from": "Bleed Damage",
+      "to": "Current Health per second"
+    },
+    {
+      "kind": "hero",
+      "name": "Drifter",
+      "slug": "drifter",
+      "field": "abilities[drifter_shadow_mark].values[DotHealthPercent].label",
+      "from": "Bleed Damage",
+      "to": "Current Health per second"
+    },
+    {
+      "kind": "hero",
+      "name": "Drifter",
+      "slug": "drifter",
+      "field": "abilities[drifter_shadow_mark].values[DotHealthPercent].postfix",
+      "from": "% DPS",
+      "to": "%"
+    }
+  ]
+}
