@@ -2909,13 +2909,13 @@
         "className": "drifter_shadow_mark",
         "type": "signature",
         "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/drifter/drifter_stalkersmark.webp",
-        "description": "Send out a mark that bleeds the first target it hits, dealing spirit damage over time. While the enemy is bleeding you can re-activate Stalker's Mark to instantly appear behind their back.",
+        "description": "Send out a mark that bleeds the first target it hits, dealing spirit damage over time based on their current health. While the enemy is bleeding you can re-activate Stalker's Mark to instantly appear behind their back.",
         "cooldown": 26,
         "duration": 5,
         "scaled": [
           {
             "key": "DotHealthPercent",
-            "label": "Bleed Damage",
+            "label": "Current Health per second",
             "kind": "damage",
             "base": 2,
             "spiritScaling": 0.015
@@ -2936,9 +2936,9 @@
           },
           {
             "key": "DotHealthPercent",
-            "label": "Bleed Damage",
+            "label": "Current Health per second",
             "value": 2,
-            "postfix": "% DPS"
+            "postfix": "%"
           },
           {
             "key": "FallSpeedMax",
