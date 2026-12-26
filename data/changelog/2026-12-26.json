@@ -1,0 +1,492 @@
+{
+  "date": "2026-12-26",
+  "clientVersion": 6965,
+  "changes": [
+    {
+      "kind": "hero",
+      "name": "Drifter",
+      "slug": "drifter",
+      "field": "abilities[drifter_shadow_mark].scaled[DotHealthPercent].label",
+      "from": "Bleed Damage",
+      "to": "Current Health per second"
+    },
+    {
+      "kind": "hero",
+      "name": "Drifter",
+      "slug": "drifter",
+      "field": "abilities[drifter_shadow_mark].values[DotHealthPercent].label",
+      "from": "Bleed Damage",
+      "to": "Current Health per second"
+    },
+    {
+      "kind": "hero",
+      "name": "Drifter",
+      "slug": "drifter",
+      "field": "abilities[drifter_shadow_mark].values[DotHealthPercent].postfix",
+      "from": "% DPS",
+      "to": "%"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_jack_in_the_box",
+      "slug": "upgrade-jack-in-the-box",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_peppermint",
+      "slug": "upgrade-peppermint",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_snow_day",
+      "slug": "upgrade-snow-day",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_sugar_cookie",
+      "slug": "upgrade-sugar-cookie",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_white_elephant_gift",
+      "slug": "upgrade-white-elephant-gift",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_wind_up_toy",
+      "slug": "upgrade-wind-up-toy",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_advent_calendar",
+      "slug": "upgrade-advent-calendar",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_icicle_drop",
+      "slug": "upgrade-icicle-drop",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_santas_workshop",
+      "slug": "upgrade-santas-workshop",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_six_geese_a_laying",
+      "slug": "upgrade-six-geese-a-laying",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_six_geese_a_laying_hatched",
+      "slug": "upgrade-six-geese-a-laying-hatched",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_wish_you_were_here",
+      "slug": "upgrade-wish-you-were-here",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_christmas_snare",
+      "slug": "upgrade-christmas-snare",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_north_wind",
+      "slug": "upgrade-north-wind",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_not_a_snowman",
+      "slug": "upgrade-not-a-snowman",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_rolling_snowball",
+      "slug": "upgrade-rolling-snowball",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_stroke_of_midnight",
+      "slug": "upgrade-stroke-of-midnight",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_white_elephant",
+      "slug": "upgrade-white-elephant",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_ghost_of_christmas_present",
+      "slug": "upgrade-ghost-of-christmas-present",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_krampusnacht",
+      "slug": "upgrade-krampusnacht",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_letter_to_santa",
+      "slug": "upgrade-letter-to-santa",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_second_helpings",
+      "slug": "upgrade-second-helpings",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_shake_the_globe",
+      "slug": "upgrade-shake-the-globe",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_star_of_wonder",
+      "slug": "upgrade-star-of-wonder",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_charity_kettle",
+      "slug": "upgrade-charity-kettle",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_gingerbread_man",
+      "slug": "upgrade-gingerbread-man",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_no_peeking",
+      "slug": "upgrade-no-peeking",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_snow_boots",
+      "slug": "upgrade-snow-boots",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_christmas_morning",
+      "slug": "upgrade-christmas-morning",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_dash_away_all",
+      "slug": "upgrade-dash-away-all",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_gift_exchange",
+      "slug": "upgrade-gift-exchange",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_return_to_sender",
+      "slug": "upgrade-return-to-sender",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_spiked_eggnog",
+      "slug": "upgrade-spiked-eggnog",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_christmas_miracle",
+      "slug": "upgrade-christmas-miracle",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_home_for_christmas",
+      "slug": "upgrade-home-for-christmas",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_jolly_old_elf",
+      "slug": "upgrade-jolly-old-elf",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_santas_sleigh",
+      "slug": "upgrade-santas-sleigh",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_snow_angel",
+      "slug": "upgrade-snow-angel",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_static_sweater",
+      "slug": "upgrade-static-sweater",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_warm_mittens",
+      "slug": "upgrade-warm-mittens",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_christmas_truce",
+      "slug": "upgrade-christmas-truce",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_eight_maids_a_milking",
+      "slug": "upgrade-eight-maids-a-milking",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_ghost_of_christmas_past",
+      "slug": "upgrade-ghost-of-christmas-past",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_long_winters_nap",
+      "slug": "upgrade-long-winters-nap",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_mistletoe",
+      "slug": "upgrade-mistletoe",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_santas_suit",
+      "slug": "upgrade-santas-suit",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_ugly_sweater",
+      "slug": "upgrade-ugly-sweater",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "Celestial Blessing",
+      "slug": "celestial-blessing",
+      "field": "stats[AbilityCooldown].value",
+      "from": 30,
+      "to": 40
+    },
+    {
+      "kind": "item",
+      "name": "Seraphim Wings",
+      "slug": "seraphim-wings",
+      "field": "stats[AirBonusDamageTaken].key",
+      "from": "AirBonusDamageTaken",
+      "to": null
+    },
+    {
+      "kind": "item",
+      "name": "Seraphim Wings",
+      "slug": "seraphim-wings",
+      "field": "stats[AirBonusDamageTaken].label",
+      "from": "In Air Damage Received",
+      "to": null
+    },
+    {
+      "kind": "item",
+      "name": "Seraphim Wings",
+      "slug": "seraphim-wings",
+      "field": "stats[AirBonusDamageTaken].value",
+      "from": -40,
+      "to": null
+    },
+    {
+      "kind": "item",
+      "name": "Seraphim Wings",
+      "slug": "seraphim-wings",
+      "field": "stats[AirBonusDamageTaken].postfix",
+      "from": "%",
+      "to": null
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_christmas_cracker",
+      "slug": "upgrade-christmas-cracker",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_hand_warmers",
+      "slug": "upgrade-hand-warmers",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_icicle_rounds",
+      "slug": "upgrade-icicle-rounds",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_lump_of_coal",
+      "slug": "upgrade-lump-of-coal",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_stocking_stuffer",
+      "slug": "upgrade-stocking-stuffer",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_boxing_day",
+      "slug": "upgrade-boxing-day",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_gift_of_the_magi",
+      "slug": "upgrade-gift-of-the-magi",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_sleigh_bell",
+      "slug": "upgrade-sleigh-bell",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_snow_shovel",
+      "slug": "upgrade-snow-shovel",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_snowblind",
+      "slug": "upgrade-snowblind",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_yule_log",
+      "slug": "upgrade-yule-log",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_naughty_list",
+      "slug": "upgrade-naughty-list",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_new_years_countdown",
+      "slug": "upgrade-new-years-countdown",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_nutcracker",
+      "slug": "upgrade-nutcracker",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_scrooges_ledger",
+      "slug": "upgrade-scrooges-ledger",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_secret_santa",
+      "slug": "upgrade-secret-santa",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_two_turtle_doves",
+      "slug": "upgrade-two-turtle-doves",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_candy_cane_hook",
+      "slug": "upgrade-candy-cane-hook",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_deep_freeze_rounds",
+      "slug": "upgrade-deep-freeze-rounds",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_ghost_of_christmas_yet_to_come",
+      "slug": "upgrade-ghost-of-christmas-yet-to-come",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_popgun",
+      "slug": "upgrade-popgun",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "upgrade_to_all_a_good_night",
+      "slug": "upgrade-to-all-a-good-night",
+      "change": "added"
+    },
+    {
+      "kind": "item",
+      "name": "Haunting Shot",
+      "slug": "haunting-shot",
+      "field": "stats[AbilityCooldown].value",
+      "from": 2.5,
+      "to": 3
+    }
+  ]
+}

@@ -336,6 +336,330 @@
     "proc": null
   },
   {
+    "id": 3071536463,
+    "slug": "upgrade-jack-in-the-box",
+    "name": "upgrade_jack_in_the_box",
+    "className": "upgrade_jack_in_the_box",
+    "slot": "spirit",
+    "tier": 1,
+    "cost": 800,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/jack_in_the_box.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 15,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 80,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCastRange",
+        "label": "Cast Range",
+        "value": 15,
+        "postfix": "m"
+      },
+      {
+        "key": "AbilityCastDelay",
+        "label": "Cast Delay",
+        "value": 0.2,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "TechPower",
+        "label": "Spirit Power",
+        "value": 10,
+        "postfix": ""
+      },
+      {
+        "key": "ArmTime",
+        "label": "Arm Time",
+        "value": 3,
+        "postfix": "s"
+      },
+      {
+        "key": "Damage",
+        "label": "Damage",
+        "value": 120,
+        "postfix": ""
+      },
+      {
+        "key": "RevealDuration",
+        "label": "Reveal Duration",
+        "value": 10,
+        "postfix": "s"
+      },
+      {
+        "key": "TechArmorDamageReduction",
+        "label": "Spirit Resist",
+        "value": -15,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 3165371247,
+    "slug": "upgrade-peppermint",
+    "name": "upgrade_peppermint",
+    "className": "upgrade_peppermint",
+    "slot": "spirit",
+    "tier": 1,
+    "cost": 800,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/peppermint.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 8,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "Stamina",
+        "label": "Stamina",
+        "value": 1,
+        "postfix": ""
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2506409938,
+    "slug": "upgrade-snow-day",
+    "name": "upgrade_snow_day",
+    "className": "upgrade_snow_day",
+    "slot": "spirit",
+    "tier": 1,
+    "cost": 800,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/snow_day.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 120,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Freeze Duration",
+        "value": 7,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusAbilityDurationPercent",
+        "label": "Ability Duration",
+        "value": 9,
+        "postfix": "%"
+      },
+      {
+        "key": "TechArmorDamageReduction",
+        "label": "Spirit Resist",
+        "value": -15,
+        "postfix": "%"
+      },
+      {
+        "key": "TechResist",
+        "label": "Spirit Resist",
+        "value": 70,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 1883017096,
+    "slug": "upgrade-sugar-cookie",
+    "name": "upgrade_sugar_cookie",
+    "className": "upgrade_sugar_cookie",
+    "slot": "spirit",
+    "tier": 1,
+    "cost": 800,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/sugar_cookie.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 22,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 8,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealthRegen",
+        "label": "Health Regen",
+        "value": 30,
+        "postfix": ""
+      },
+      {
+        "key": "BonusSpirit",
+        "label": "Spirit Power",
+        "value": 30,
+        "postfix": ""
+      },
+      {
+        "key": "StaminaCooldownReduction",
+        "label": "Stamina Recovery",
+        "value": 250,
+        "postfix": "%"
+      },
+      {
+        "key": "TechPowerReduction",
+        "label": "Spirit Power",
+        "value": -30,
+        "postfix": ""
+      },
+      {
+        "key": "CrashDuration",
+        "label": "Crash Duration",
+        "value": 7,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 4022609210,
+    "slug": "upgrade-white-elephant-gift",
+    "name": "upgrade_white_elephant_gift",
+    "className": "upgrade_white_elephant_gift",
+    "slot": "spirit",
+    "tier": 1,
+    "cost": 800,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/white_elephant.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 20,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 12,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusSpirit",
+        "label": "Spirit Power",
+        "value": 2,
+        "postfix": ""
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2581589262,
+    "slug": "upgrade-wind-up-toy",
+    "name": "upgrade_wind_up_toy",
+    "className": "upgrade_wind_up_toy",
+    "slot": "spirit",
+    "tier": 1,
+    "cost": 800,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/wind_up_toy.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 10,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusSprintSpeed",
+        "label": "Sprint Speed",
+        "value": 2,
+        "postfix": "m"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 75,
+        "postfix": ""
+      },
+      {
+        "key": "SpiritPower",
+        "label": "Spirit Power",
+        "value": 20,
+        "postfix": ""
+      },
+      {
+        "key": "TechRangeMultiplierBuff",
+        "label": "Ability Range",
+        "value": 25,
+        "postfix": "%"
+      },
+      {
+        "key": "TechRadiusMultiplierBuff",
+        "label": "Radius",
+        "value": 25,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusAbilityDurationPercent",
+        "label": "Ability Duration",
+        "value": 10,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
     "id": 1150006784,
     "slug": "arcane-surge",
     "name": "Arcane Surge",
@@ -912,6 +1236,300 @@
         "label": "Bullet Resist",
         "value": 8,
         "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 3339604099,
+    "slug": "upgrade-advent-calendar",
+    "name": "upgrade_advent_calendar",
+    "className": "upgrade_advent_calendar",
+    "slot": "spirit",
+    "tier": 2,
+    "cost": 1600,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/advent_calendar.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 4,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusAbilityDurationPercent",
+        "label": "Ability Duration",
+        "value": 6,
+        "postfix": "%"
+      },
+      {
+        "key": "TechResist",
+        "label": "Spirit Resist",
+        "value": 6,
+        "postfix": "%"
+      },
+      {
+        "key": "MaxStacks",
+        "label": "Max Stacks",
+        "value": 24,
+        "postfix": ""
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 528063619,
+    "slug": "upgrade-icicle-drop",
+    "name": "upgrade_icicle_drop",
+    "className": "upgrade_icicle_drop",
+    "slot": "spirit",
+    "tier": 2,
+    "cost": 1600,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/icicle_drop.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 13,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCastRange",
+        "label": "Cast Range",
+        "value": 40,
+        "postfix": "m"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "TechPower",
+        "label": "Spirit Power",
+        "value": 10,
+        "postfix": ""
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 100,
+        "postfix": ""
+      },
+      {
+        "key": "Radius",
+        "label": "Radius",
+        "value": 6,
+        "postfix": "m"
+      },
+      {
+        "key": "Damage",
+        "label": "Damage",
+        "value": 175,
+        "postfix": ""
+      },
+      {
+        "key": "SlowPercent",
+        "label": "Move Speed",
+        "value": 40,
+        "postfix": "%"
+      },
+      {
+        "key": "SlowDuration",
+        "label": "Slow Duration",
+        "value": 3,
+        "postfix": "s"
+      },
+      {
+        "key": "ImmobilizeDuration",
+        "label": "Immobilize Duration",
+        "value": 1.5,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 4236831017,
+    "slug": "upgrade-santas-workshop",
+    "name": "upgrade_santas_workshop",
+    "className": "upgrade_santas_workshop",
+    "slot": "spirit",
+    "tier": 2,
+    "cost": 1600,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/santas_workshop.webp",
+    "stats": [
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 10,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "ItemCooldownReduction",
+        "label": "Item Cooldown Reduction",
+        "value": 25,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 1708849286,
+    "slug": "upgrade-six-geese-a-laying",
+    "name": "upgrade_six_geese_a_laying",
+    "className": "upgrade_six_geese_a_laying",
+    "slot": "spirit",
+    "tier": 2,
+    "cost": 1600,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/six_geese_a_laying.webp",
+    "stats": [
+      {
+        "key": "AbilityChannelTime",
+        "label": "Channel Duration",
+        "value": 2,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusSprintSpeed",
+        "label": "Sprint Speed",
+        "value": 1,
+        "postfix": "m"
+      },
+      {
+        "key": "OutOfCombatHealthRegen",
+        "label": "Out of Combat Regen",
+        "value": 1,
+        "postfix": ""
+      },
+      {
+        "key": "OutgoingDamagePenaltyPercent",
+        "label": "Damage Penalty",
+        "value": -12,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 3644184391,
+    "slug": "upgrade-six-geese-a-laying-hatched",
+    "name": "upgrade_six_geese_a_laying_hatched",
+    "className": "upgrade_six_geese_a_laying_hatched",
+    "slot": "spirit",
+    "tier": 2,
+    "cost": 1600,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/six_geese_a_laying.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusSprintSpeed",
+        "label": "Sprint Speed",
+        "value": 1,
+        "postfix": "m"
+      },
+      {
+        "key": "OutOfCombatHealthRegen",
+        "label": "Out of Combat Regen",
+        "value": 1,
+        "postfix": ""
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 401807582,
+    "slug": "upgrade-wish-you-were-here",
+    "name": "upgrade_wish_you_were_here",
+    "className": "upgrade_wish_you_were_here",
+    "slot": "spirit",
+    "tier": 2,
+    "cost": 1600,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/wish_you_were_here.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 4,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "OutOfCombatHealthRegen",
+        "label": "Out of Combat Regen",
+        "value": 5,
+        "postfix": ""
+      },
+      {
+        "key": "BonusMoveSpeed",
+        "label": "Move Speed",
+        "value": 1,
+        "postfix": " m"
+      },
+      {
+        "key": "MinDistance",
+        "label": "Min Range",
+        "value": 18,
+        "postfix": "m"
+      },
+      {
+        "key": "SlowPercent",
+        "label": "Move Speed",
+        "value": 35,
+        "postfix": "%"
+      },
+      {
+        "key": "FireRateSlow",
+        "label": "Fire Rate",
+        "value": 35,
+        "postfix": "%"
+      },
+      {
+        "key": "SlowDuration",
+        "label": "Slow Duration",
+        "value": 3,
+        "postfix": "s"
       }
     ],
     "boonScaling": [],
@@ -1625,6 +2243,312 @@
         "label": "Melee Resist",
         "value": 22,
         "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 1897522810,
+    "slug": "upgrade-christmas-snare",
+    "name": "upgrade_christmas_snare",
+    "className": "upgrade_christmas_snare",
+    "slot": "spirit",
+    "tier": 3,
+    "cost": 3200,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/christmas_snare.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 30,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 3.5,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCastDelay",
+        "label": "Cast Delay",
+        "value": 0.2,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "Damage",
+        "label": "Damage",
+        "value": 150,
+        "postfix": ""
+      },
+      {
+        "key": "TechRangeMultiplier",
+        "label": "Ability Range",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "TechRadiusMultiplier",
+        "label": "Radius",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "GravityScale",
+        "label": "Gravity Scale",
+        "value": 50,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 984486224,
+    "slug": "upgrade-north-wind",
+    "name": "upgrade_north_wind",
+    "className": "upgrade_north_wind",
+    "slot": "spirit",
+    "tier": 3,
+    "cost": 3200,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/north_wind.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 25,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 12,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusAbilityDurationPercent",
+        "label": "Ability Duration",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 175,
+        "postfix": ""
+      },
+      {
+        "key": "ConeAngle",
+        "label": "Cone Angle",
+        "value": 75,
+        "postfix": " deg"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 71008798,
+    "slug": "upgrade-not-a-snowman",
+    "name": "upgrade_not_a_snowman",
+    "className": "upgrade_not_a_snowman",
+    "slot": "spirit",
+    "tier": 3,
+    "cost": 3200,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/not_a_snowman.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 50,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 15,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "StatusResistancePercent",
+        "label": "Debuff Resist",
+        "value": 15,
+        "postfix": "%"
+      },
+      {
+        "key": "CooldownReduction",
+        "label": "Ability Cooldown Reduction",
+        "value": 6,
+        "postfix": "%"
+      },
+      {
+        "key": "BuffDuration",
+        "label": "Buff Duration",
+        "value": 10,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2731697713,
+    "slug": "upgrade-rolling-snowball",
+    "name": "upgrade_rolling_snowball",
+    "className": "upgrade_rolling_snowball",
+    "slot": "spirit",
+    "tier": 3,
+    "cost": 3200,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/rolling_snowball.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 13,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCastRange",
+        "label": "Cast Range",
+        "value": 100,
+        "postfix": "m"
+      },
+      {
+        "key": "AbilityCastDelay",
+        "label": "Cast Delay",
+        "value": 0.2,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "TechResist",
+        "label": "Spirit Resist",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "MaxDamage",
+        "label": "Max Damage",
+        "value": 300,
+        "postfix": ""
+      },
+      {
+        "key": "MinDamage",
+        "label": "Minimum Damage",
+        "value": 100,
+        "postfix": ""
+      },
+      {
+        "key": "SlowPercent",
+        "label": "Move Speed",
+        "value": 40,
+        "postfix": "%"
+      },
+      {
+        "key": "GroundDashReductionPercent",
+        "label": "Dash Distance",
+        "value": -30,
+        "postfix": "%"
+      },
+      {
+        "key": "SlowDuration",
+        "label": "Slow Duration",
+        "value": 4,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 143512191,
+    "slug": "upgrade-stroke-of-midnight",
+    "name": "upgrade_stroke_of_midnight",
+    "className": "upgrade_stroke_of_midnight",
+    "slot": "spirit",
+    "tier": 3,
+    "cost": 3200,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/stroke_of_midnight.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "TechRangeMultiplier",
+        "label": "Ability Range",
+        "value": 6,
+        "postfix": "%"
+      },
+      {
+        "key": "TechRadiusMultiplier",
+        "label": "Radius",
+        "value": 6,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 155791679,
+    "slug": "upgrade-white-elephant",
+    "name": "upgrade_white_elephant",
+    "className": "upgrade_white_elephant",
+    "slot": "spirit",
+    "tier": 3,
+    "cost": 3200,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/white_elephant.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 80,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCastRange",
+        "label": "Cast Range",
+        "value": 20,
+        "postfix": "m"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
       }
     ],
     "boonScaling": [],
@@ -2570,6 +3494,312 @@
     "proc": null
   },
   {
+    "id": 2547577593,
+    "slug": "upgrade-ghost-of-christmas-present",
+    "name": "upgrade_ghost_of_christmas_present",
+    "className": "upgrade_ghost_of_christmas_present",
+    "slot": "spirit",
+    "tier": 4,
+    "cost": 6400,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/ghost_of_christmas_present.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 22,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 200,
+        "postfix": ""
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 4054195768,
+    "slug": "upgrade-krampusnacht",
+    "name": "upgrade_krampusnacht",
+    "className": "upgrade_krampusnacht",
+    "slot": "spirit",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/krampusnacht.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 45,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "StatusResistancePercent",
+        "label": "Debuff Resist",
+        "value": 8,
+        "postfix": "%"
+      },
+      {
+        "key": "Radius",
+        "label": "Radius",
+        "value": 11,
+        "postfix": "m"
+      },
+      {
+        "key": "FearDuration",
+        "label": "Fear Duration",
+        "value": 1.4,
+        "postfix": "s"
+      },
+      {
+        "key": "ResistReductionDuration",
+        "label": "Resist Reduction Duration",
+        "value": 7,
+        "postfix": "s"
+      },
+      {
+        "key": "BulletArmorReduction",
+        "label": "Bullet Resist",
+        "value": -20,
+        "postfix": "%"
+      },
+      {
+        "key": "TechArmorDamageReduction",
+        "label": "Spirit Resist",
+        "value": -20,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2873104323,
+    "slug": "upgrade-letter-to-santa",
+    "name": "upgrade_letter_to_santa",
+    "className": "upgrade_letter_to_santa",
+    "slot": "spirit",
+    "tier": 4,
+    "cost": 6400,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/letter_to_santa.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 829663967,
+    "slug": "upgrade-second-helpings",
+    "name": "upgrade_second_helpings",
+    "className": "upgrade_second_helpings",
+    "slot": "spirit",
+    "tier": 4,
+    "cost": 6400,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/second_helpings.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 45,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "HealAmpCastPercent",
+        "label": "Outgoing Healing",
+        "value": 25,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2090559952,
+    "slug": "upgrade-shake-the-globe",
+    "name": "upgrade_shake_the_globe",
+    "className": "upgrade_shake_the_globe",
+    "slot": "spirit",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/shake_the_globe.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 95,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 3,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "TechRangeMultiplier",
+        "label": "Ability Range",
+        "value": 20,
+        "postfix": "%"
+      },
+      {
+        "key": "TechRadiusMultiplier",
+        "label": "Radius",
+        "value": 20,
+        "postfix": "%"
+      },
+      {
+        "key": "StatusResistancePercent",
+        "label": "Debuff Resist",
+        "value": 20,
+        "postfix": "%"
+      },
+      {
+        "key": "Damage",
+        "label": "Damage",
+        "value": 200,
+        "postfix": ""
+      },
+      {
+        "key": "SlowPercent",
+        "label": "Move Speed",
+        "value": 40,
+        "postfix": "%"
+      },
+      {
+        "key": "GroundDashReductionPercent",
+        "label": "Dash Distance",
+        "value": -40,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusMoveSpeedPercent",
+        "label": "Move Speed",
+        "value": 40,
+        "postfix": "%"
+      },
+      {
+        "key": "BuffDuration",
+        "label": "Buff Duration",
+        "value": 5,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 3923763717,
+    "slug": "upgrade-star-of-wonder",
+    "name": "upgrade_star_of_wonder",
+    "className": "upgrade_star_of_wonder",
+    "slot": "spirit",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/star_of_wonder.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 22,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 10,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCastRange",
+        "label": "Cast Range",
+        "value": 30,
+        "postfix": "m"
+      },
+      {
+        "key": "AbilityCastDelay",
+        "label": "Cast Delay",
+        "value": 0.2,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "TechPower",
+        "label": "Spirit Power",
+        "value": 15,
+        "postfix": ""
+      },
+      {
+        "key": "TechResist",
+        "label": "Spirit Resist",
+        "value": 12,
+        "postfix": "%"
+      },
+      {
+        "key": "DPS",
+        "label": "Damage Per Second",
+        "value": 100,
+        "postfix": ""
+      },
+      {
+        "key": "Radius",
+        "label": "Radius",
+        "value": 6,
+        "postfix": "m"
+      },
+      {
+        "key": "RevealDuration",
+        "label": "Reveal Duration",
+        "value": 4,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
     "id": 1152158042,
     "slug": "vortex-web",
     "name": "Vortex Web",
@@ -3422,6 +4652,162 @@
     "proc": null
   },
   {
+    "id": 1868703531,
+    "slug": "upgrade-charity-kettle",
+    "name": "upgrade_charity_kettle",
+    "className": "upgrade_charity_kettle",
+    "slot": "vitality",
+    "tier": 1,
+    "cost": 800,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/charity_kettle.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 125,
+        "postfix": ""
+      },
+      {
+        "key": "BonusHealthRegen",
+        "label": "Health Regen",
+        "value": 3,
+        "postfix": ""
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2238059955,
+    "slug": "upgrade-gingerbread-man",
+    "name": "upgrade_gingerbread_man",
+    "className": "upgrade_gingerbread_man",
+    "slot": "vitality",
+    "tier": 1,
+    "cost": 800,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/gingerbread_man.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "StatusResistancePercent",
+        "label": "Debuff Resist",
+        "value": 6,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusMoveSpeed",
+        "label": "Move Speed",
+        "value": 3,
+        "postfix": " m"
+      },
+      {
+        "key": "MovementSpeedBonusDuration",
+        "label": "Move Speed Duration",
+        "value": 3,
+        "postfix": "s"
+      },
+      {
+        "key": "StaminaCooldownReduction",
+        "label": "Stamina Recovery",
+        "value": 50,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2102154635,
+    "slug": "upgrade-no-peeking",
+    "name": "upgrade_no_peeking",
+    "className": "upgrade_no_peeking",
+    "slot": "vitality",
+    "tier": 1,
+    "cost": 800,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/no_peeking.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 100,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusSprintSpeed",
+        "label": "Sprint Speed",
+        "value": 2,
+        "postfix": "m"
+      },
+      {
+        "key": "OutOfCombatHealthRegen",
+        "label": "Out of Combat Regen",
+        "value": 4,
+        "postfix": ""
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2278225876,
+    "slug": "upgrade-snow-boots",
+    "name": "upgrade_snow_boots",
+    "className": "upgrade_snow_boots",
+    "slot": "vitality",
+    "tier": 1,
+    "cost": 800,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/snow_boots.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "StatusResistancePercent",
+        "label": "Debuff Resist",
+        "value": 15,
+        "postfix": "%"
+      },
+      {
+        "key": "SlowResistancePercent",
+        "label": "Slow Resist",
+        "value": 60,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusHealthRegen",
+        "label": "Health Regen",
+        "value": 3,
+        "postfix": ""
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
     "id": 1235347618,
     "slug": "battle-vest",
     "name": "Battle Vest",
@@ -4130,6 +5516,263 @@
         "label": "Weapon Damage vs. NPCs",
         "value": -15,
         "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2350313356,
+    "slug": "upgrade-christmas-morning",
+    "name": "upgrade_christmas_morning",
+    "className": "upgrade_christmas_morning",
+    "slot": "vitality",
+    "tier": 2,
+    "cost": 1600,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/christmas_morning.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusSprintSpeed",
+        "label": "Sprint Speed",
+        "value": 4,
+        "postfix": "m"
+      },
+      {
+        "key": "HealAmount",
+        "label": "Heal Amount",
+        "value": 40,
+        "postfix": ""
+      },
+      {
+        "key": "BonusMoveSpeed",
+        "label": "Move Speed",
+        "value": 3,
+        "postfix": " m"
+      },
+      {
+        "key": "MovementSpeedBonusDuration",
+        "label": "Move Speed Duration",
+        "value": 4,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [
+      {
+        "key": "HealAmount",
+        "label": "Heal Amount",
+        "base": 40,
+        "perBoon": 0.75,
+        "postfix": ""
+      }
+    ],
+    "proc": null
+  },
+  {
+    "id": 2414127321,
+    "slug": "upgrade-dash-away-all",
+    "name": "upgrade_dash_away_all",
+    "className": "upgrade_dash_away_all",
+    "slot": "vitality",
+    "tier": 2,
+    "cost": 1600,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/dash_away_all.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 35,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 5,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "TechResist",
+        "label": "Spirit Resist",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "Radius",
+        "label": "Radius",
+        "value": 15,
+        "postfix": "m"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2970038317,
+    "slug": "upgrade-gift-exchange",
+    "name": "upgrade_gift_exchange",
+    "className": "upgrade_gift_exchange",
+    "slot": "vitality",
+    "tier": 2,
+    "cost": 1600,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/gift_exchange.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 30,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCastRange",
+        "label": "Cast Range",
+        "value": 25,
+        "postfix": "m"
+      },
+      {
+        "key": "AbilityCastDelay",
+        "label": "Cast Delay",
+        "value": 0.2,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "CombatBarrier",
+        "label": "Barrier",
+        "value": 400,
+        "postfix": ""
+      },
+      {
+        "key": "BarrierDuration",
+        "label": "Barrier Duration",
+        "value": 10,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusMoveSpeed",
+        "label": "Move Speed",
+        "value": 3,
+        "postfix": " m"
+      },
+      {
+        "key": "MovementSpeedBonusDuration",
+        "label": "Move Speed Duration",
+        "value": 3,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 3850116880,
+    "slug": "upgrade-return-to-sender",
+    "name": "upgrade_return_to_sender",
+    "className": "upgrade_return_to_sender",
+    "slot": "vitality",
+    "tier": 2,
+    "cost": 1600,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/return_to_sender.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 175,
+        "postfix": ""
+      },
+      {
+        "key": "BonusHealthRegen",
+        "label": "Health Regen",
+        "value": 4,
+        "postfix": ""
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 4278293532,
+    "slug": "upgrade-spiked-eggnog",
+    "name": "upgrade_spiked_eggnog",
+    "className": "upgrade_spiked_eggnog",
+    "slot": "vitality",
+    "tier": 2,
+    "cost": 1600,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/spiked_eggnog.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 20,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 10,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 150,
+        "postfix": ""
+      },
+      {
+        "key": "BulletResist",
+        "label": "Bullet Resist",
+        "value": 35,
+        "postfix": "%"
+      },
+      {
+        "key": "TechResist",
+        "label": "Spirit Resist",
+        "value": 35,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusHealthRegen",
+        "label": "Health Regen",
+        "value": 35,
+        "postfix": ""
+      },
+      {
+        "key": "BonusMoveSpeed",
+        "label": "Move Speed",
+        "value": 2,
+        "postfix": " m"
       }
     ],
     "boonScaling": [],
@@ -4905,6 +6548,383 @@
       }
     ],
     "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 3254119279,
+    "slug": "upgrade-christmas-miracle",
+    "name": "upgrade_christmas_miracle",
+    "className": "upgrade_christmas_miracle",
+    "slot": "vitality",
+    "tier": 3,
+    "cost": 3200,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/christmas_miracle.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 90,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "DeathImmunityDuration",
+        "label": "Death Immunity Duration",
+        "value": 2,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 463867210,
+    "slug": "upgrade-home-for-christmas",
+    "name": "upgrade_home_for_christmas",
+    "className": "upgrade_home_for_christmas",
+    "slot": "vitality",
+    "tier": 3,
+    "cost": 3200,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/home_for_christmas.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 50,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityChannelTime",
+        "label": "Channel Duration",
+        "value": 4,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "ZipLineSpeedPercent",
+        "label": "Zipline Speed",
+        "value": 30,
+        "postfix": "%"
+      },
+      {
+        "key": "BulletResist",
+        "label": "Bullet Resist",
+        "value": 8,
+        "postfix": "%"
+      },
+      {
+        "key": "TechResist",
+        "label": "Spirit Resist",
+        "value": 8,
+        "postfix": "%"
+      },
+      {
+        "key": "StatusResistancePercent",
+        "label": "Debuff Resist",
+        "value": 8,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 743563447,
+    "slug": "upgrade-jolly-old-elf",
+    "name": "upgrade_jolly_old_elf",
+    "className": "upgrade_jolly_old_elf",
+    "slot": "vitality",
+    "tier": 3,
+    "cost": 3200,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/jolly_old_elf.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 6,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 300,
+        "postfix": ""
+      },
+      {
+        "key": "BonusHealthRegen",
+        "label": "Health Regen",
+        "value": 7,
+        "postfix": ""
+      },
+      {
+        "key": "Radius",
+        "label": "Radius",
+        "value": 25,
+        "postfix": "m"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 732324797,
+    "slug": "upgrade-santas-sleigh",
+    "name": "upgrade_santas_sleigh",
+    "className": "upgrade_santas_sleigh",
+    "slot": "vitality",
+    "tier": 3,
+    "cost": 3200,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/santas_sleigh.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 75,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCastRange",
+        "label": "Cast Range",
+        "value": 140,
+        "postfix": "m"
+      },
+      {
+        "key": "AbilityCastDelay",
+        "label": "Cast Delay",
+        "value": 0.5,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 150,
+        "postfix": ""
+      },
+      {
+        "key": "CombatBarrier",
+        "label": "Barrier",
+        "value": 500,
+        "postfix": ""
+      },
+      {
+        "key": "BarrierDuration",
+        "label": "Barrier Duration",
+        "value": 15,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2397995982,
+    "slug": "upgrade-snow-angel",
+    "name": "upgrade_snow_angel",
+    "className": "upgrade_snow_angel",
+    "slot": "vitality",
+    "tier": 3,
+    "cost": 3200,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/snow_angel.webp",
+    "stats": [
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 16,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "RespawnTime",
+        "label": "Respawn Time",
+        "value": -15,
+        "postfix": "%"
+      },
+      {
+        "key": "TechResist",
+        "label": "Spirit Resist",
+        "value": 18,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusHealthRegen",
+        "label": "Health Regen",
+        "value": 100,
+        "postfix": ""
+      },
+      {
+        "key": "Radius",
+        "label": "Radius",
+        "value": 30,
+        "postfix": "m"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 350509971,
+    "slug": "upgrade-static-sweater",
+    "name": "upgrade_static_sweater",
+    "className": "upgrade_static_sweater",
+    "slot": "vitality",
+    "tier": 3,
+    "cost": 3200,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/static_sweater.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 12,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 175,
+        "postfix": ""
+      },
+      {
+        "key": "BonusHealthRegen",
+        "label": "Health Regen",
+        "value": 14,
+        "postfix": ""
+      },
+      {
+        "key": "DamageThreshold",
+        "label": "Damage Threshold",
+        "value": 350,
+        "postfix": ""
+      },
+      {
+        "key": "DamageWindow",
+        "label": "Time Frame",
+        "value": 2.5,
+        "postfix": "s"
+      },
+      {
+        "key": "ProcDamage",
+        "label": "Spirit Damage",
+        "value": 200,
+        "postfix": ""
+      },
+      {
+        "key": "DisarmDuration",
+        "label": "Disarm Duration",
+        "value": 2.5,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 1162400897,
+    "slug": "upgrade-warm-mittens",
+    "name": "upgrade_warm_mittens",
+    "className": "upgrade_warm_mittens",
+    "slot": "vitality",
+    "tier": 3,
+    "cost": 3200,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/warm_mittens.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BulletResist",
+        "label": "Bullet Resist",
+        "value": 20,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusHealthRegen",
+        "label": "Health Regen",
+        "value": 10,
+        "postfix": ""
+      },
+      {
+        "key": "BonusMeleeDamagePercent",
+        "label": "Melee Damage",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "MeleeDistanceScale",
+        "label": "Heavy Melee Distance",
+        "value": 40,
+        "postfix": "%"
+      },
+      {
+        "key": "AllyBarrier",
+        "label": "Barrier",
+        "value": 400,
+        "postfix": ""
+      },
+      {
+        "key": "AllyFireRate",
+        "label": "Fire Rate",
+        "value": 20,
+        "postfix": "%"
+      },
+      {
+        "key": "BuffDuration",
+        "label": "Buff Duration",
+        "value": 12,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [
+      {
+        "key": "AllyBarrier",
+        "label": "Barrier",
+        "base": 400,
+        "perBoon": 4,
+        "postfix": ""
+      }
+    ],
     "proc": null
   },
   {
@@ -5969,6 +7989,333 @@
     "proc": null
   },
   {
+    "id": 4134140617,
+    "slug": "upgrade-christmas-truce",
+    "name": "upgrade_christmas_truce",
+    "className": "upgrade_christmas_truce",
+    "slot": "vitality",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/christmas_truce.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 150,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 5,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BulletResist",
+        "label": "Bullet Resist",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "TechResist",
+        "label": "Spirit Resist",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "StatusResistancePercent",
+        "label": "Debuff Resist",
+        "value": 10,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 1084122747,
+    "slug": "upgrade-eight-maids-a-milking",
+    "name": "upgrade_eight_maids_a_milking",
+    "className": "upgrade_eight_maids_a_milking",
+    "slot": "vitality",
+    "tier": 4,
+    "cost": 6400,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/eight_maids_a_milking.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BulletLifestealPercent",
+        "label": "Bullet Lifesteal",
+        "value": 30,
+        "postfix": "%"
+      },
+      {
+        "key": "AbilityLifestealPercentHero",
+        "label": "Spirit Lifesteal",
+        "value": 30,
+        "postfix": "%"
+      },
+      {
+        "key": "BarrierDuration",
+        "label": "Barrier Duration",
+        "value": 180,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 4100490041,
+    "slug": "upgrade-ghost-of-christmas-past",
+    "name": "upgrade_ghost_of_christmas_past",
+    "className": "upgrade_ghost_of_christmas_past",
+    "slot": "vitality",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/ghost_of_christmas_past.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 60,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 200,
+        "postfix": ""
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 380694629,
+    "slug": "upgrade-long-winters-nap",
+    "name": "upgrade_long_winters_nap",
+    "className": "upgrade_long_winters_nap",
+    "slot": "vitality",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/long_winters_nap.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 60,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 3,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 450,
+        "postfix": ""
+      },
+      {
+        "key": "DamageReduction",
+        "label": "Damage Reduction",
+        "value": 65,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 1234648014,
+    "slug": "upgrade-mistletoe",
+    "name": "upgrade_mistletoe",
+    "className": "upgrade_mistletoe",
+    "slot": "vitality",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/mistletoe.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 85,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 13,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCastRange",
+        "label": "Cast Range",
+        "value": 20,
+        "postfix": "m"
+      },
+      {
+        "key": "AbilityCastDelay",
+        "label": "Cast Delay",
+        "value": 0.2,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 250,
+        "postfix": ""
+      },
+      {
+        "key": "BonusHealthRegen",
+        "label": "Health Regen",
+        "value": 8,
+        "postfix": ""
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2606535388,
+    "slug": "upgrade-santas-suit",
+    "name": "upgrade_santas_suit",
+    "className": "upgrade_santas_suit",
+    "slot": "vitality",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/santas_suit.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 25,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 375,
+        "postfix": ""
+      },
+      {
+        "key": "GravityScale",
+        "label": "Gravity Scale",
+        "value": 80,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 4064595550,
+    "slug": "upgrade-ugly-sweater",
+    "name": "upgrade_ugly_sweater",
+    "className": "upgrade_ugly_sweater",
+    "slot": "vitality",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/ugly_sweater.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 70,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 2.4,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 500,
+        "postfix": ""
+      },
+      {
+        "key": "Radius",
+        "label": "Radius",
+        "value": 15,
+        "postfix": "m"
+      },
+      {
+        "key": "MoveSpeedMax",
+        "label": "Move Speed",
+        "value": 2,
+        "postfix": " m/s"
+      },
+      {
+        "key": "BuffBulletResist",
+        "label": "Bullet Resist",
+        "value": 65,
+        "postfix": "%"
+      },
+      {
+        "key": "BuffTechResist",
+        "label": "Spirit Resist",
+        "value": 65,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
     "id": 1055679805,
     "slug": "vampiric-burst",
     "name": "Vampiric Burst",
@@ -6114,7 +8461,7 @@
       {
         "key": "AbilityCooldown",
         "label": "Cooldown",
-        "value": 30,
+        "value": 40,
         "postfix": "s"
       },
       {
@@ -6394,12 +8741,6 @@
         "key": "AirBonusDamageGiven",
         "label": "In Air Damage",
         "value": 40,
-        "postfix": "%"
-      },
-      {
-        "key": "AirBonusDamageTaken",
-        "label": "In Air Damage Received",
-        "value": -40,
         "postfix": "%"
       },
       {
@@ -6777,6 +9118,228 @@
       "chance": 1,
       "cooldown": 0
     }
+  },
+  {
+    "id": 382309054,
+    "slug": "upgrade-christmas-cracker",
+    "name": "upgrade_christmas_cracker",
+    "className": "upgrade_christmas_cracker",
+    "slot": "weapon",
+    "tier": 1,
+    "cost": 800,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/christmas_cracker.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 12,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "ProcBonusMagicDamage",
+        "label": "Spirit Damage",
+        "value": 125,
+        "postfix": ""
+      },
+      {
+        "key": "PopFireRate",
+        "label": "Fire Rate",
+        "value": 25,
+        "postfix": "%"
+      },
+      {
+        "key": "BuffDuration",
+        "label": "Buff Duration",
+        "value": 4,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 3600916897,
+    "slug": "upgrade-hand-warmers",
+    "name": "upgrade_hand_warmers",
+    "className": "upgrade_hand_warmers",
+    "slot": "weapon",
+    "tier": 1,
+    "cost": 800,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/hand_warmers.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 547493558,
+    "slug": "upgrade-icicle-rounds",
+    "name": "upgrade_icicle_rounds",
+    "className": "upgrade_icicle_rounds",
+    "slot": "weapon",
+    "tier": 1,
+    "cost": 800,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/icicle_rounds.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 5,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusBulletSpeedPercent",
+        "label": "Bullet Velocity",
+        "value": 50,
+        "postfix": "%"
+      },
+      {
+        "key": "BaseAttackDamagePercent",
+        "label": "Weapon Damage",
+        "value": 12,
+        "postfix": "%"
+      },
+      {
+        "key": "ProcChance",
+        "label": "Proc Chance",
+        "value": 100,
+        "postfix": "%"
+      },
+      {
+        "key": "ProcBonusMagicDamage",
+        "label": "Spirit Damage",
+        "value": 75,
+        "postfix": ""
+      },
+      {
+        "key": "SlowPercent",
+        "label": "Move Speed",
+        "value": 25,
+        "postfix": "%"
+      },
+      {
+        "key": "SlowDuration",
+        "label": "Slow Duration",
+        "value": 2,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": {
+      "chance": 1,
+      "cooldown": 0
+    }
+  },
+  {
+    "id": 1761002877,
+    "slug": "upgrade-lump-of-coal",
+    "name": "upgrade_lump_of_coal",
+    "className": "upgrade_lump_of_coal",
+    "slot": "weapon",
+    "tier": 1,
+    "cost": 800,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/lump_of_coal.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 18,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusClipSizePercent",
+        "label": "Max Ammo",
+        "value": 20,
+        "postfix": "%"
+      },
+      {
+        "key": "BaseAttackDamagePercent",
+        "label": "Weapon Damage",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "Damage",
+        "label": "Damage",
+        "value": 50,
+        "postfix": ""
+      },
+      {
+        "key": "BulletArmorReduction",
+        "label": "Bullet Resist",
+        "value": -10,
+        "postfix": "%"
+      },
+      {
+        "key": "DebuffDuration",
+        "label": "Debuff Duration",
+        "value": 10,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 1941450526,
+    "slug": "upgrade-stocking-stuffer",
+    "name": "upgrade_stocking_stuffer",
+    "className": "upgrade_stocking_stuffer",
+    "slot": "weapon",
+    "tier": 1,
+    "cost": 800,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/stocking_stuffer.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusClipSizePercent",
+        "label": "Max Ammo",
+        "value": 40,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 100,
+        "postfix": ""
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
   },
   {
     "id": 381961617,
@@ -7529,6 +10092,294 @@
         "label": "Weapon Damage",
         "value": 14,
         "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 3218191344,
+    "slug": "upgrade-boxing-day",
+    "name": "upgrade_boxing_day",
+    "className": "upgrade_boxing_day",
+    "slot": "weapon",
+    "tier": 2,
+    "cost": 1600,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/boxing_day.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "MeleeResistPercent",
+        "label": "Melee Resist",
+        "value": 30,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 3091091464,
+    "slug": "upgrade-gift-of-the-magi",
+    "name": "upgrade_gift_of_the_magi",
+    "className": "upgrade_gift_of_the_magi",
+    "slot": "weapon",
+    "tier": 2,
+    "cost": 1600,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/gift_of_the_magi.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusFireRate",
+        "label": "Fire Rate",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "BaseAttackDamagePercent",
+        "label": "Weapon Damage",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusClipSizePercent",
+        "label": "Max Ammo",
+        "value": 10,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2579383466,
+    "slug": "upgrade-sleigh-bell",
+    "name": "upgrade_sleigh_bell",
+    "className": "upgrade_sleigh_bell",
+    "slot": "weapon",
+    "tier": 2,
+    "cost": 1600,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/sleigh_bell.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 8,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusAttackRangePercent",
+        "label": "Weapon Fall-off Range",
+        "value": 5,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusBulletSpeedPercent",
+        "label": "Bullet Velocity",
+        "value": 50,
+        "postfix": "%"
+      },
+      {
+        "key": "BulletResist",
+        "label": "Bullet Resist",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "MarkDuration",
+        "label": "Mark Duration",
+        "value": 8,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 2868007498,
+    "slug": "upgrade-snow-shovel",
+    "name": "upgrade_snow_shovel",
+    "className": "upgrade_snow_shovel",
+    "slot": "weapon",
+    "tier": 2,
+    "cost": 1600,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/snow_shovel.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusMeleeDamagePercent",
+        "label": "Melee Damage",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "MeleeResistPercent",
+        "label": "Melee Resist",
+        "value": 25,
+        "postfix": "%"
+      },
+      {
+        "key": "SlowPercent",
+        "label": "Move Speed",
+        "value": 30,
+        "postfix": "%"
+      },
+      {
+        "key": "GroundDashReductionPercent",
+        "label": "Dash Distance",
+        "value": -20,
+        "postfix": "%"
+      },
+      {
+        "key": "SlowDuration",
+        "label": "Slow Duration",
+        "value": 2.5,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 1621939436,
+    "slug": "upgrade-snowblind",
+    "name": "upgrade_snowblind",
+    "className": "upgrade_snowblind",
+    "slot": "weapon",
+    "tier": 2,
+    "cost": 1600,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/snowblind.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 100,
+        "postfix": ""
+      },
+      {
+        "key": "ProcBonusMagicDamage",
+        "label": "Spirit Damage",
+        "value": 100,
+        "postfix": ""
+      },
+      {
+        "key": "SlowPercent",
+        "label": "Move Speed",
+        "value": 30,
+        "postfix": "%"
+      },
+      {
+        "key": "GroundDashReductionPercent",
+        "label": "Dash Distance",
+        "value": -30,
+        "postfix": "%"
+      },
+      {
+        "key": "ImmunityDuration",
+        "label": "Immunity Duration",
+        "value": 14,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 3083953864,
+    "slug": "upgrade-yule-log",
+    "name": "upgrade_yule_log",
+    "className": "upgrade_yule_log",
+    "slot": "weapon",
+    "tier": 2,
+    "cost": 1600,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/yule_log.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 30,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 18,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BaseAttackDamagePercent",
+        "label": "Weapon Damage",
+        "value": 15,
+        "postfix": "%"
+      },
+      {
+        "key": "BulletResist",
+        "label": "Bullet Resist",
+        "value": 6,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusFireRate",
+        "label": "Fire Rate",
+        "value": 25,
+        "postfix": "%"
+      },
+      {
+        "key": "BulletLifestealPercent",
+        "label": "Bullet Lifesteal",
+        "value": 40,
+        "postfix": "%"
+      },
+      {
+        "key": "SlowResistancePercent",
+        "label": "Slow Resist",
+        "value": 40,
+        "postfix": "%"
+      },
+      {
+        "key": "Radius",
+        "label": "Radius",
+        "value": 20,
+        "postfix": "m"
       }
     ],
     "boonScaling": [],
@@ -8765,6 +11616,246 @@
     "proc": null
   },
   {
+    "id": 323884032,
+    "slug": "upgrade-naughty-list",
+    "name": "upgrade_naughty_list",
+    "className": "upgrade_naughty_list",
+    "slot": "weapon",
+    "tier": 3,
+    "cost": 3200,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/naughty_list.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 150,
+        "postfix": ""
+      },
+      {
+        "key": "Radius",
+        "label": "Radius",
+        "value": 40,
+        "postfix": "m"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 1248317188,
+    "slug": "upgrade-new-years-countdown",
+    "name": "upgrade_new_years_countdown",
+    "className": "upgrade_new_years_countdown",
+    "slot": "weapon",
+    "tier": 3,
+    "cost": 3200,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/new_years_countdown.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 175,
+        "postfix": ""
+      },
+      {
+        "key": "BaseAttackDamagePercent",
+        "label": "Weapon Damage",
+        "value": 18,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusBulletSpeedPercent",
+        "label": "Bullet Velocity",
+        "value": 50,
+        "postfix": "%"
+      },
+      {
+        "key": "StunDuration",
+        "label": "Stun Duration",
+        "value": 1.5,
+        "postfix": "s"
+      },
+      {
+        "key": "ExplosionRadius",
+        "label": "Explosion Radius",
+        "value": 12,
+        "postfix": "m"
+      },
+      {
+        "key": "ProcCooldown",
+        "label": "Max Frequency",
+        "value": 1,
+        "postfix": "s"
+      },
+      {
+        "key": "SlowPercent",
+        "label": "Move Speed",
+        "value": 50,
+        "postfix": "%"
+      },
+      {
+        "key": "SlowDuration",
+        "label": "Slow Duration",
+        "value": 1,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 4163013390,
+    "slug": "upgrade-nutcracker",
+    "name": "upgrade_nutcracker",
+    "className": "upgrade_nutcracker",
+    "slot": "weapon",
+    "tier": 3,
+    "cost": 3200,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/nutcracker.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 4279740251,
+    "slug": "upgrade-scrooges-ledger",
+    "name": "upgrade_scrooges_ledger",
+    "className": "upgrade_scrooges_ledger",
+    "slot": "weapon",
+    "tier": 3,
+    "cost": 3200,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/scrooges_ledger.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusClipSizePercent",
+        "label": "Max Ammo",
+        "value": 50,
+        "postfix": "%"
+      },
+      {
+        "key": "BulletResist",
+        "label": "Bullet Resist",
+        "value": 11,
+        "postfix": "%"
+      },
+      {
+        "key": "BuildUpPerShot",
+        "label": "Buildup Per Shot",
+        "value": 3,
+        "postfix": "%"
+      },
+      {
+        "key": "BuildUpDuration",
+        "label": "Buildup Decay Time",
+        "value": 5,
+        "postfix": "s"
+      },
+      {
+        "key": "BulletArmorReduction",
+        "label": "Bullet Resist",
+        "value": -10,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 471745408,
+    "slug": "upgrade-secret-santa",
+    "name": "upgrade_secret_santa",
+    "className": "upgrade_secret_santa",
+    "slot": "weapon",
+    "tier": 3,
+    "cost": 3200,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/secret_santa.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 1395618134,
+    "slug": "upgrade-two-turtle-doves",
+    "name": "upgrade_two_turtle_doves",
+    "className": "upgrade_two_turtle_doves",
+    "slot": "weapon",
+    "tier": 3,
+    "cost": 3200,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/two_turtle_doves.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusAttackRangePercent",
+        "label": "Weapon Fall-off Range",
+        "value": 5,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusClipSizePercent",
+        "label": "Max Ammo",
+        "value": 25,
+        "postfix": "%"
+      },
+      {
+        "key": "SlowPercent",
+        "label": "Move Speed",
+        "value": 25,
+        "postfix": "%"
+      },
+      {
+        "key": "SlowDuration",
+        "label": "Slow Duration",
+        "value": 2,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
     "id": 3791587546,
     "slug": "weighted-shots",
     "name": "Weighted Shots",
@@ -9560,6 +12651,327 @@
     "proc": null
   },
   {
+    "id": 2096857420,
+    "slug": "upgrade-candy-cane-hook",
+    "name": "upgrade_candy_cane_hook",
+    "className": "upgrade_candy_cane_hook",
+    "slot": "weapon",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/candy_cane_hook.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 20,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCastRange",
+        "label": "Cast Range",
+        "value": 45,
+        "postfix": "m"
+      },
+      {
+        "key": "AbilityCastDelay",
+        "label": "Cast Delay",
+        "value": 0.2,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BaseAttackDamagePercent",
+        "label": "Weapon Damage",
+        "value": 15,
+        "postfix": "%"
+      },
+      {
+        "key": "BulletResist",
+        "label": "Bullet Resist",
+        "value": 8,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 3387869212,
+    "slug": "upgrade-deep-freeze-rounds",
+    "name": "upgrade_deep_freeze_rounds",
+    "className": "upgrade_deep_freeze_rounds",
+    "slot": "weapon",
+    "tier": 4,
+    "cost": 6400,
+    "active": false,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/deep_freeze_rounds.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BaseAttackDamagePercent",
+        "label": "Weapon Damage",
+        "value": 25,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusFireRate",
+        "label": "Fire Rate",
+        "value": 15,
+        "postfix": "%"
+      },
+      {
+        "key": "StatusResistancePercent",
+        "label": "Debuff Resist",
+        "value": 7,
+        "postfix": "%"
+      },
+      {
+        "key": "BuildUpPerShot",
+        "label": "Buildup Per Shot",
+        "value": 1.82,
+        "postfix": "%"
+      },
+      {
+        "key": "BuildUpDuration",
+        "label": "Buildup Decay Time",
+        "value": 5,
+        "postfix": "s"
+      },
+      {
+        "key": "FreezeDuration",
+        "label": "Freeze Duration",
+        "value": 1,
+        "postfix": "s"
+      },
+      {
+        "key": "SlowPercent",
+        "label": "Move Speed",
+        "value": 30,
+        "postfix": "%"
+      },
+      {
+        "key": "SlowDuration",
+        "label": "Slow Duration",
+        "value": 3,
+        "postfix": "s"
+      },
+      {
+        "key": "ImmunityDuration",
+        "label": "Immunity Duration",
+        "value": 14,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 3842681306,
+    "slug": "upgrade-ghost-of-christmas-yet-to-come",
+    "name": "upgrade_ghost_of_christmas_yet_to_come",
+    "className": "upgrade_ghost_of_christmas_yet_to_come",
+    "slot": "weapon",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/ghost_of_christmas_yet_to_come.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 120,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCastRange",
+        "label": "Cast Range",
+        "value": 35,
+        "postfix": "m"
+      },
+      {
+        "key": "AbilityCastDelay",
+        "label": "Cast Delay",
+        "value": 0.1,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BonusSprintSpeed",
+        "label": "Sprint Speed",
+        "value": 4,
+        "postfix": "m"
+      },
+      {
+        "key": "BonusHealth",
+        "label": "Bonus Health",
+        "value": 200,
+        "postfix": ""
+      },
+      {
+        "key": "BulletArmorReduction",
+        "label": "Bullet Resist",
+        "value": -20,
+        "postfix": "%"
+      },
+      {
+        "key": "PulseInterval",
+        "label": "Pulse Interval",
+        "value": 2,
+        "postfix": "s"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 1941842657,
+    "slug": "upgrade-popgun",
+    "name": "upgrade_popgun",
+    "className": "upgrade_popgun",
+    "slot": "weapon",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/popgun.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 4,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "BulletResist",
+        "label": "Bullet Resist",
+        "value": 14,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusMoveSpeed",
+        "label": "Move Speed",
+        "value": 1,
+        "postfix": " m"
+      },
+      {
+        "key": "GravityScale",
+        "label": "Gravity Scale",
+        "value": -25,
+        "postfix": "%"
+      },
+      {
+        "key": "AirControlPercent",
+        "label": "Air Control",
+        "value": 100,
+        "postfix": "%"
+      },
+      {
+        "key": "AirControlAccelPercent",
+        "label": "Air Acceleration",
+        "value": 100,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
+    "id": 40510815,
+    "slug": "upgrade-to-all-a-good-night",
+    "name": "upgrade_to_all_a_good_night",
+    "className": "upgrade_to_all_a_good_night",
+    "slot": "weapon",
+    "tier": 4,
+    "cost": 6400,
+    "active": true,
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/to_all_a_good_night.webp",
+    "stats": [
+      {
+        "key": "AbilityCooldown",
+        "label": "Cooldown",
+        "value": 75,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityDuration",
+        "label": "Duration",
+        "value": 7,
+        "postfix": "s"
+      },
+      {
+        "key": "AbilityCooldownBetweenCharge",
+        "label": "Charge Delay",
+        "value": -1,
+        "postfix": "s"
+      },
+      {
+        "key": "InnateBulletResist",
+        "label": "Bullet Resist",
+        "value": 10,
+        "postfix": "%"
+      },
+      {
+        "key": "Radius",
+        "label": "Radius",
+        "value": 30,
+        "postfix": "m"
+      },
+      {
+        "key": "BonusFireRate",
+        "label": "Fire Rate",
+        "value": 60,
+        "postfix": "%"
+      },
+      {
+        "key": "BonusMoveSpeed",
+        "label": "Move Speed",
+        "value": 5,
+        "postfix": " m"
+      },
+      {
+        "key": "SleepDuration",
+        "label": "Sleep Duration",
+        "value": 3,
+        "postfix": "s"
+      },
+      {
+        "key": "BulletResist",
+        "label": "Bullet Resist",
+        "value": 50,
+        "postfix": "%"
+      },
+      {
+        "key": "TechResist",
+        "label": "Spirit Resist",
+        "value": 50,
+        "postfix": "%"
+      }
+    ],
+    "boonScaling": [],
+    "proc": null
+  },
+  {
     "id": 3568217437,
     "slug": "haunting-shot",
     "name": "Haunting Shot",
@@ -9573,7 +12985,7 @@
       {
         "key": "AbilityCooldown",
         "label": "Cooldown",
-        "value": 2.5,
+        "value": 3,
         "postfix": "s"
       },
       {
